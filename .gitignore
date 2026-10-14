@@ -1,0 +1,30 @@
+# Entorno y caches
+.venv/
+.venv-3.12/
+__pycache__/
+.pytest_cache/
+*.pyc
+.hf_cache/
+.huggingface/
+
+# Datos y resultados (no versionar videos ni salidas)
+data/*
+!data/README.md
+!data/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Modelos y pesos
+*.bin
+*.safetensors
+*.pt
+*.ckpt
+
+# Sistema
+.DS_Store
+Thumbs.db

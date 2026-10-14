@@ -1,0 +1,25 @@
+[project]
+name = "avalanche-video-detector"
+version = "0.1.0"
+description = "Detector de avalanchas en video: SigLIP frame-level + localizacion temporal coarse-to-fine (MVP)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch",
+  "transformers>=4.40,<5",
+  "av",
+  "pyyaml",
+  "numpy",
+  "pillow",
+  "sentencepiece",
+  "protobuf",
+  "huggingface_hub",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools"]

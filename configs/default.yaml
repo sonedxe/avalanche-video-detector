@@ -1,0 +1,32 @@
+# Modelo y dispositivo
+model_id: "google/siglip-base-patch16-224"
+device: "auto"  # auto | cuda | cpu
+batch_size: 8
+
+# Prompts (comparacion por clases; el score final es heuristica NO calibrada)
+positive_prompts:
+  - "una avalancha de nieve descendiendo por una montaña"
+  - "a snow avalanche flowing down a mountain"
+  - "avalanche with powder snow cloud moving downhill"
+negative_prompts:
+  - "una montaña nevada sin avalancha"
+  - "a snowy mountain with no avalanche"
+  - "heavy snowfall over mountains"
+  - "blizzard with blowing snow but no avalanche"
+  - "a snow cloud over a mountain ridge"
+
+# Agregacion por clase: media (configurable y explicita)
+aggregate: "mean"
+eps: 1.0e-6
+
+# Muestreo coarse-to-fine
+coarse_fps: 1.0
+refine_fps: 5.0
+expand_seconds: 3.0
+
+# Localizacion temporal (UMBRALES PROVISIONALES, no calibrados para avalanchas)
+smooth_window: 5
+enter_threshold: 0.6
+exit_threshold: 0.4
+merge_gap_seconds: 3.0
+min_duration_seconds: 2.0
