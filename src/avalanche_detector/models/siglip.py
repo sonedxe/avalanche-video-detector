@@ -110,10 +110,11 @@ class SiglipScorer:
                 batch = images[i : i + self.batch_size]
                 img_inputs = self._processor(images=batch, return_tensors="pt")
                 pixel_values = img_inputs["pixel_values"].to(self.device)
+                # input_ids: (N_prompts, L); el forward difunde a (B, N).
+                # No expandir: el batch de imagenes B varia (ultimo parcial).
                 outputs = self._model(
-                    input_ids=self._text_cache["input_ids"].expand(len(batch), -1),
-                    attention_mask=self._text_cache.get("attention_mask", None)
-                    and self._text_cache["attention_mask"].expand(len(batch), -1),
+                    input_ids=self._text_cache["input_ids"],
+                    attention_mask=self._text_cache.get("attention_mask", None),
                     pixel_values=pixel_values,
                 )
                 # logits_per_image: (B, N_prompts), ya con logit_scale/bias.
