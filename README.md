@@ -74,19 +74,33 @@ Formato JSON:
 3. Cada candidato se expande ±`expand_seconds` (3 s) y se reevalúa a 5 FPS para refinar límites.
 4. Tiempos resultantes son **estimaciones**; el método puede omitir eventos breves.
 
+## Experimentos y etapa supervisada
+
+- Exp 1 (`outputs/exp1/`, `scripts/dump_scores.py`, `scripts/inspect_frames.py`):
+  6 videos INAIGEM con verdad de campo en `annotations/exp1.yaml` (migrada a
+  `annotations/manifest.yaml`). Resultado: recall de eventos 1/5; solo nubes
+  grandes de polvo superan el umbral.
+- Exp 2 (`outputs/exp2/`, `scripts/compare_models.py`, `configs/xclip_labels.yaml`):
+  SigLIP vs X-CLIP zero-shot en 4 casos; ninguno separa evento real de nubosidad.
+- Congelado el detector zero-shot como referencia. La etapa supervisada se rige
+  por `annotations/protocol.md` (objetivo: 20–30 positivos + negativos duros,
+  splits por video completo) y se valida con `scripts/check_manifest.py`.
+
 ## Tests
 
 ```powershell
 .\.venv\Scripts\python -m pytest tests/ -q
 ```
 
-13 tests: localizador con secuencias sintéticas, matemática del score (finitud, `eps`, umbrales),
+16 tests: localizador con secuencias sintéticas, matemática de scores SigLIP/X-CLIP
+(finitud, `eps`, softmax vs sigmoid, batches parciales),
 `video_io` con video sintético PyAV (metadatos y frames por separado), pipeline con scorer mock
 y CLI end-to-end con `--mock` (sin red/HF).
 
 ## Limitaciones
 
-- Sin validación con videos reales etiquetados: **detector no validado**.
-- Solo archivos locales; sin URLs, sin GUI, sin X-CLIP/VideoMAE, sin fine-tuning (fases futuras).
+- Validación preliminar en 6 videos (recall eventos 1/5): **detector no fiable**,
+  zero-shot congelado como referencia; ver `annotations/` y sección Experimentos.
+- Solo archivos locales; sin URLs, sin GUI, sin fine-tuning (etapa supervisada futura).
 - CPU fallback automático si no hay CUDA, pero lento con SigLIP.
 - Videos, `outputs/` y cachés de modelos fuera de Git.

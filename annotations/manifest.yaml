@@ -1,0 +1,69 @@
+# Manifiesto del dataset piloto — verdad de campo y splits.
+# Los archivos de video viven en data/ (gitignored); aquí solo metadatos versionados.
+version: 1
+target:
+  positives: "20-30 eventos anotados"
+  negatives: "coleccion comparable de negativos dificiles"
+  status: "piloto incompleto: 5 positivos + 1 negativo de 1 sola fuente"
+split_policy: "por videos completos (nunca por frames); agrupar por source; el piloto no se parte"
+videos:
+  video_001.mp4:
+    label: true
+    intervals: [[31.0, 43.0]]
+    ambiguous: []
+    truncated: false
+    source: "INAIGEM"
+    split: pilot
+    annotator: edson
+    date: "2026-10-14"
+    notes: "Avalancha pequeña y lejana."
+  video_002.mp4:
+    label: true
+    intervals: [[2.0, 8.0]]
+    ambiguous: [[20.0, 38.5]]
+    truncated: false
+    source: "INAIGEM"
+    split: pilot
+    annotator: edson
+    date: "2026-10-14"
+    notes: "Avalancha muy agresiva y notoria. Tramo tardio ambiguo (residual vs niebla)."
+  video_003.mp4:
+    label: true
+    intervals: [[3.0, 11.0]]
+    ambiguous: []
+    truncated: false
+    source: "INAIGEM"
+    split: pilot
+    annotator: edson
+    date: "2026-10-14"
+    notes: "Apenas visible; muy pequeña, dificil mas no imposible al ojo humano."
+  video_004.mp4:
+    label: true
+    intervals: [[3.0, 13.0]]
+    ambiguous: []
+    truncated: false
+    source: "INAIGEM"
+    split: pilot
+    annotator: edson
+    date: "2026-10-14"
+    notes: "Rapida y perceptible."
+  video_005.mp4:
+    label: false
+    intervals: []
+    ambiguous: []
+    truncated: false
+    source: "INAIGEM"
+    split: pilot
+    annotator: edson
+    date: "2026-10-14"
+    notes: "Sin movimiento visible; negativo dificil (nubosidad puntua 0.47 en zero-shot)."
+  video_006.mp4:
+    label: true
+    intervals: [[12.0, 23.0]]
+    ambiguous: []
+    truncated: false
+    source: "INAIGEM"
+    split: pilot
+    annotator: edson
+    date: "2026-10-14"
+    notes: "Nube de nieve que se distingue de la ladera."

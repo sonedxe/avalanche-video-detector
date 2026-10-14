@@ -1,0 +1,13 @@
+# Etiquetas cortas de accion para X-CLIP zero-shot (preentreno tipo Kinetics).
+# NO son las frases de SigLIP: cada modelo se evalua por su separacion interna
+# (evento real vs. nubosidad), no por comparacion ciega de scores absolutos.
+positive_labels:
+  - "avalanche"
+  - "snow avalanche"
+  - "snowslide"
+negative_labels:
+  - "snowy mountain"
+  - "snowfall"
+  - "blizzard"
+  - "fog over mountains"
+  - "clouds over mountains"

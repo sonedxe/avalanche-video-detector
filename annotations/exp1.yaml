@@ -1,0 +1,30 @@
+# Verdad de campo — Experimento 1 (anotación manual, referencia para métricas).
+# Tiempos en segundos. Etiqueta: true = contiene avalancha.
+videos:
+  video_001.mp4:
+    label: true
+    intervals: [[31.0, 43.0]]
+    notes: "Avalancha pequeña y lejana."
+  video_002.mp4:
+    label: true
+    intervals: [[2.0, 8.0]]
+    # Tramo 20-38.5: ambiguo (velo blanco extenso y estatico; sin resolver si es
+    # nube residual, niebla o continuacion). No contabilizar como FP confirmado.
+    ambiguous: [[20.0, 38.5]]
+    notes: "Avalancha muy agresiva y notoria."
+  video_003.mp4:
+    label: true
+    intervals: [[3.0, 11.0]]
+    notes: "Apenas visible; muy pequeña, difícil mas no imposible al ojo humano."
+  video_004.mp4:
+    label: true
+    intervals: [[3.0, 13.0]]
+    notes: "Rápida y perceptible."
+  video_005.mp4:
+    label: false
+    intervals: []
+    notes: "En teoría sí hay, pero sin movimiento visible; se trata como negativo."
+  video_006.mp4:
+    label: true
+    intervals: [[12.0, 23.0]]
+    notes: "Hay nube de nieve, pero se distingue de la ladera."
