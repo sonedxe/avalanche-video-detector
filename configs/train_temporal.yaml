@@ -1,0 +1,19 @@
+# Baseline B — cabeza temporal GRU sobre features congelados.
+# Mismo backbone que Baseline A (fijo para toda la tesis).
+backbone: "resnet50"
+device: "auto"
+image_size: 224
+clip_fps: 2.0  # frames por segundo para features (4 s -> T=8 pasos)
+clip_len: 4.0
+stride: 2.0
+neg_windows_per_video: 4
+neg_margin: 2.0
+features_dir: "outputs/train/features"
+hidden: 64
+layers: 1
+dropout: 0.1
+epochs: 20
+lr: 1.0e-3
+batch_size: 8
+seed: 42
+output_dir: "outputs/train/baseline-b"
