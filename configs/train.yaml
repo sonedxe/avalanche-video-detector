@@ -15,7 +15,7 @@ lr: 3.0e-4
 weight_decay: 1.0e-4
 val_fraction: 0.15
 seed: 42
-num_workers: 0  # Windows: 0 evita problemas de multiprocessing
+num_workers: 4  # Windows-safe via spawn; 0 solo si hay problemas de DataLoader
 device: "auto"
 amp: true
 output_dir: "outputs/train/baseline-a"

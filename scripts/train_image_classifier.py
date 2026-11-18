@@ -128,10 +128,12 @@ def main() -> int:
     bs = int(cfg.get("batch_size", 32))
     train_loader = torch.utils.data.DataLoader(
         UIBKDataset(train_items, img_size, train=True), batch_size=bs, shuffle=True,
-        num_workers=int(cfg.get("num_workers", 0)))
+        num_workers=int(cfg.get("num_workers", 4)),
+        pin_memory=(device == "cuda"))
     val_loader = torch.utils.data.DataLoader(
         UIBKDataset(val_items, img_size, train=False), batch_size=bs,
-        num_workers=int(cfg.get("num_workers", 0)))
+        num_workers=int(cfg.get("num_workers", 4)),
+        pin_memory=(device == "cuda"))
 
     n_pos = sum(y for _, y in train_items)
     pos_weight = torch.tensor([(len(train_items) - n_pos) / max(n_pos, 1)], device=device)
@@ -145,6 +147,12 @@ def main() -> int:
 
     out_dir = root / cfg.get("output_dir", "outputs/train/baseline-a")
     out_dir.mkdir(parents=True, exist_ok=True)
+    run_log = open(out_dir / "console.log", "w", encoding="utf-8")  # la consola va SIN pipe; tqdm necesita TTY
+
+    def emit(msg: str) -> None:
+        print(msg, flush=True)
+        run_log.write(msg + "\n")
+        run_log.flush()
 
     best_f1, best_state, patience, log = -1.0, None, 0, []
     for epoch in range(1, int(cfg.get("epochs", 15)) + 1):
@@ -178,7 +186,7 @@ def main() -> int:
             print()
         vm, _, _ = evaluate(model, val_loader, device)
         log.append({"epoch": epoch, "train_loss": round(total / max(n, 1), 4), **{f"val_{k}": v for k, v in vm.items() if k in ("accuracy", "precision", "recall", "f1")}})
-        print(f"epoch {epoch}: loss={total/max(n,1):.4f} val={vm['accuracy']}/{vm['precision']}/{vm['recall']}/{vm['f1']}", flush=True)
+        emit(f"epoch {epoch}: loss={total/max(n,1):.4f} val={vm['accuracy']}/{vm['precision']}/{vm['recall']}/{vm['f1']}")
         if vm["f1"] > best_f1:
             best_f1, best_state, patience = vm["f1"], copy.deepcopy(model.state_dict()), 0
         else:
@@ -197,7 +205,8 @@ def main() -> int:
         w.writerows(log)
     final_vm, _, _ = evaluate(model, val_loader, device)
     (out_dir / "metrics.json").write_text(json.dumps({"best_val_f1": best_f1, "final_val": final_vm}, indent=2), encoding="utf-8")
-    print(f"OK -> {out_dir}/best.pt (best_val_f1={best_f1:.4f})")
+    emit(f"OK -> {out_dir}/best.pt (best_val_f1={best_f1:.4f})")
+    run_log.close()
     return 0
 
 
