@@ -29,19 +29,26 @@ def label_of(class_name: str) -> int:
     raise ValueError(f"Clase desconocida: {class_name}")
 
 
+def _resolve(root: Path, line: str) -> Path:
+    """train.txt usa rutas tipo '/glide/x.jpg' pero los archivos viven en
+    images/glide/x.jpg. Prueba candidatos en orden."""
+    stripped = line.lstrip("/\\")
+    candidates = [root / stripped, root / "images" / stripped]
+    for p in candidates:
+        if p.exists():
+            return p
+    return candidates[1]  # mejor apuesta para mensajes de error
+
+
 def _read_split_file(root: Path, split_file: Path) -> list[tuple[Path, int]]:
     items: list[tuple[Path, int]] = []
     for line in split_file.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line:
             continue
-        p = (root / line) if not Path(line).is_absolute() else Path(line)
-        # La clase es la carpeta padre (images/<clase>/x.jpg) o se infiere del nombre.
-        cls = p.parent.name
-        if cls not in POSITIVE and cls != NEGATIVE:
-            # Formatos tipo "glide/img001.jpg" sin prefijo images/.
-            parts = Path(line).parts
-            cls = next((c for c in parts if c in POSITIVE or c == NEGATIVE), "")
+        p = _resolve(root, line)
+        # La clase es la primera carpeta util: glide/loose/slab/none.
+        cls = next((c for c in Path(line).parts if c in POSITIVE or c == NEGATIVE), "")
         items.append((p, label_of(cls)))
     return items
 

@@ -4,6 +4,17 @@
 ## 1. UIBK Avalanche Dataset (bootstrap de frames, ~3.4 GB) — OBLIGATORIO Fase 1
 # - Registro DOI: https://researchdata.uibk.ac.at/records/h07f4-qzd17
 # - Licencia Apache 2.0 (citar DOI en tesis).
+# - Fotos: 4090 (glide 716 / loose 416 / slab 1887 / none 1071),
+#   train.txt 3612 + test.txt 478. OJO: train/test usan rutas '/<clase>/x.jpg'
+#   pero los archivos viven en images/<clase>/; el loader lo resuelve solo.
+# - Annotations: annotations/{glide,loose,slab}/*.json con poligonos +
+#   boundingBox de expertos por avalancha (solo positivos). Ver
+#   src/avalanche_detector/training/boxes.py. Hallazgo para la tesis:
+#   38.6% de los boxes glide y 28.8% de loose ocupan <1% de la imagen
+#   (medianas 2.0% y 2.8%; slab 10.9%) -> explica por que las avalanchas
+#   pequeñas/lejanas del Exp1 puntuan bajo y justifica la cabeza temporal.
+#   Las boxes tambien permiten un futuro baseline de deteccion espacial
+#   (formato YOLO via to_yolo_lines, como Fox) sin cambiar el modelo actual.
 # - Contenido: 4090 fotos (glide 716 / loose 416 / slab 1887 / none 1071)
 #   + boxes poligonales + train.txt / test.txt.
 # Descarga manual (recomendado, el zip pesa 3.4 GB):
