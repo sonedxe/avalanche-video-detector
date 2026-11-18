@@ -1,0 +1,22 @@
+# Entrenamiento Baseline A — clasificador de frames (UIBK -> INAIGEM).
+# La arquitectura queda FIJADA para toda la tesis: backbone vision-only (timm)
+# + cabeza lineal. No se salta de modelo por iteracion: solo crecen datos y
+# se descongela progresivamente. El scorer resultante es compatible con
+# pipeline.analyze_video (score_images -> {score, score_pos, score_neg}).
+data_root: "data/external/uibk_avalanches"  # gitignored; ver docs/DATASETS.md
+task: "binary"  # avalanche (glide/loose/slab) vs none
+backbone: "resnet50"  # alternativa ligera: "efficientnet_b0"
+pretrained: true
+freeze_backbone: true  # Fase 1: solo cabeza; Fase 2: false (unfreeze progresivo)
+image_size: 224
+batch_size: 32  # bajar a 16 si OOM en 6 GB VRAM
+epochs: 15
+lr: 3.0e-4
+weight_decay: 1.0e-4
+val_fraction: 0.15
+seed: 42
+num_workers: 0  # Windows: 0 evita problemas de multiprocessing
+device: "auto"
+amp: true
+output_dir: "outputs/train/baseline-a"
+early_stopping_patience: 4

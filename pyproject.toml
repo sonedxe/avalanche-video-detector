@@ -13,6 +13,8 @@ dependencies = [
   "sentencepiece",
   "protobuf",
   "huggingface_hub",
+  "timm",
+  "scikit-learn",
 ]
 
 [project.optional-dependencies]
