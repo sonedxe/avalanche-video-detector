@@ -26,9 +26,17 @@ def main() -> int:
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--recursive", action="store_true")
     ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--checkpoint", default=None,
+                    help="Checkpoint Baseline A (.pt): scorer supervisado en vez de SigLIP")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    if args.checkpoint:
+        from avalanche_detector.models.supervised import SupervisedFrameScorer
+
+        shared_scorer = SupervisedFrameScorer(args.checkpoint, device=cfg.get("device", "auto"))
+    else:
+        shared_scorer = None
     in_dir = Path(args.input_dir)
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -42,7 +50,7 @@ def main() -> int:
 
     rows = []
     for v in videos:
-        scorer = MockScorer() if args.mock else None
+        scorer = MockScorer() if args.mock else shared_scorer
         try:
             res = analyze_video(v, cfg, scorer=scorer)
             (out_dir / f"{v.stem}.json").write_text(

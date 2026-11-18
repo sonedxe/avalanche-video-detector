@@ -36,10 +36,19 @@ def main() -> int:
     ap.add_argument("--output", required=True, help="JSON de salida")
     ap.add_argument("--config", default="configs/default.yaml")
     ap.add_argument("--mock", action="store_true", help="Usar scorer simulado (sin HF)")
+    ap.add_argument("--checkpoint", default=None,
+                    help="Checkpoint Baseline A (.pt): usa scorer supervisado en vez de SigLIP")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    scorer = MockScorer() if args.mock else None
+    if args.mock:
+        scorer = MockScorer()
+    elif args.checkpoint:
+        from avalanche_detector.models.supervised import SupervisedFrameScorer
+
+        scorer = SupervisedFrameScorer(args.checkpoint, device=cfg.get("device", "auto"))
+    else:
+        scorer = None
     result = analyze_video(args.input, cfg, scorer=scorer)
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)

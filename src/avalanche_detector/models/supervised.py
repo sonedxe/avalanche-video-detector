@@ -30,7 +30,7 @@ class SupervisedFrameScorer:
         self.device = resolve_device(device)
         self.batch_size = max(1, int(batch_size))
         self.image_size = int(image_size)
-        ckpt = torch.load(str(checkpoint), map_location="cpu")
+        ckpt = torch.load(str(checkpoint), map_location="cpu", weights_only=True)
         self.backbone = ckpt.get("backbone", backbone)
         self.model = build_frame_model(self.backbone, pretrained=False, freeze_backbone=False)
         self.model.load_state_dict(ckpt["state_dict"])
