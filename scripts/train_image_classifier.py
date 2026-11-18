@@ -32,6 +32,12 @@ def set_seed(s: int) -> None:
         torch.cuda.manual_seed_all(s)
 
 
+try:
+    from tqdm import tqdm as _tqdm
+except ImportError:  # pragma: no cover
+    _tqdm = None
+
+
 def stratified_split(items, val_fraction: float, seed: int):
     pos = [it for it in items if it[1] == 1]
     neg = [it for it in items if it[1] == 0]
@@ -144,7 +150,13 @@ def main() -> int:
     for epoch in range(1, int(cfg.get("epochs", 15)) + 1):
         model.train()
         total, n = 0.0, 0
-        for x, y in train_loader:
+        nb = len(train_loader)
+        if _tqdm is not None:
+            pbar = _tqdm(train_loader, desc=f"[ep{epoch}/{cfg.get('epochs', 15)}|{device}]",
+                         unit="batch", leave=True)
+        else:  # pragma: no cover - fallback sin tqdm
+            pbar = None
+        for bi, (x, y) in enumerate(train_loader if pbar is None else pbar, 1):
             x, y = x.to(device), y.to(device).reshape(-1, 1)
             opt.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", enabled=use_amp):
@@ -155,9 +167,18 @@ def main() -> int:
             scaler.update()
             total += loss.item() * len(x)
             n += len(x)
+            if pbar is not None:
+                pbar.set_postfix(loss=f"{loss.item():.4f}")
+            elif bi % 10 == 0 or bi == nb:
+                print(f"\r  [ep{epoch}] batch {bi}/{nb} loss={loss.item():.4f}",
+                      end="", flush=True)
+        if pbar is not None:
+            pbar.close()
+        else:  # pragma: no cover
+            print()
         vm, _, _ = evaluate(model, val_loader, device)
         log.append({"epoch": epoch, "train_loss": round(total / max(n, 1), 4), **{f"val_{k}": v for k, v in vm.items() if k in ("accuracy", "precision", "recall", "f1")}})
-        print(f"epoch {epoch}: loss={total/max(n,1):.4f} val={vm['accuracy']}/{vm['precision']}/{vm['recall']}/{vm['f1']}")
+        print(f"epoch {epoch}: loss={total/max(n,1):.4f} val={vm['accuracy']}/{vm['precision']}/{vm['recall']}/{vm['f1']}", flush=True)
         if vm["f1"] > best_f1:
             best_f1, best_state, patience = vm["f1"], copy.deepcopy(model.state_dict()), 0
         else:
