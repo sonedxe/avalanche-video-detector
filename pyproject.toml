@@ -4,7 +4,12 @@ version = "0.1.0"
 description = "Detector de avalanchas en video: SigLIP frame-level + localizacion temporal coarse-to-fine (MVP)"
 requires-python = ">=3.11,<3.13"
 dependencies = [
+  # OJO: instalar torch/torchvision SOLO desde el índice CUDA:
+  #   python -m pip install "torch==2.5.1+cu121" "torchvision==0.20.1+cu121"
+  #       --index-url https://download.pytorch.org/whl/cu121
+  # No dejar que pip resuelva 'torch' desde PyPI (mete build CPU y rompe CUDA).
   "torch",
+  "torchvision",
   "transformers>=4.40,<5",
   "av",
   "pyyaml",
