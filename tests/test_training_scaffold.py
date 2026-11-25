@@ -47,6 +47,24 @@ def test_model_forward_frozen_head():
     assert tuple(out.shape) == (2, 1)
 
 
+def test_multiclass_head_and_distractor_dataset(tmp_path):
+    from avalanche_detector.training.distractors import DistractorDataset, discover
+
+    for cls in ("avalanche", "cloud", "fog"):
+        (tmp_path / cls).mkdir()
+        Image.new("RGB", (32, 32), (200, 200, 200)).save(tmp_path / cls / "x.jpg")
+    items, c2i = discover(tmp_path)
+    assert c2i == {"avalanche": 0, "cloud": 1, "fog": 2} and len(items) == 3
+    ds = DistractorDataset(items, image_size=32)
+    x, y = ds[0]
+    assert tuple(x.shape) == (3, 32, 32) and y.dtype == torch.long
+    m = build_frame_model("resnet18", pretrained=False, freeze_backbone=False, num_classes=3)
+    m.eval()
+    with torch.inference_mode():
+        out = m(torch.zeros(2, 3, 32, 32))
+    assert tuple(out.shape) == (2, 3)
+
+
 def test_frame_metrics_known():
     m = frame_metrics([1, 1, 0, 0], [0.9, 0.4, 0.6, 0.1])
     assert (m["tp"], m["tn"], m["fp"], m["fn"]) == (1, 1, 1, 1)

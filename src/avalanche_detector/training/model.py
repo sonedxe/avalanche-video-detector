@@ -14,11 +14,14 @@ import torch.nn as nn
 
 
 def build_frame_model(
-    backbone: str = "resnet50", pretrained: bool = True, freeze_backbone: bool = True
+    backbone: str = "resnet50", pretrained: bool = True, freeze_backbone: bool = True,
+    num_classes: int = 1,
 ) -> nn.Module:
+    """num_classes=1 -> logit binario (Baseline A). >1 -> cabeza multi-clase
+    para distractores (avalancha/nube/niebla/...); el pipeline usa P(avalancha)."""
     import timm
 
-    model = timm.create_model(backbone, pretrained=pretrained, num_classes=1)
+    model = timm.create_model(backbone, pretrained=pretrained, num_classes=num_classes)
     if freeze_backbone:
         for name, p in model.named_parameters():
             # La cabeza final de timm suele llamarse fc / classifier / head.
