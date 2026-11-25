@@ -1,0 +1,32 @@
+# Inventario dataset en bloque (25/11/2026) — conteos verificados en disco
+
+## Fotos UIBK (bootstrap frames) — `data/external/uibk_avalanches/`
+- glide 716 / loose 416 / slab 1887 / none 1071 = 4090 fotos
+- train.txt 3612 (2662 pos) / test.txt 478 (357 pos), 0 rutas rotas
+- annotations: 2496 boxes glide + 1569 loose + 3163 slab (38.6% glide <1% imagen)
+
+## Videos positivos externos — `data/external/positives_video/`
+| Archivo | Duración | Licencia |
+|---|---|---|
+| Avalanche_on_Mount_Rainier.webm (37 MB) | 85.8 s | Dominio público US NPS |
+| AvalancheColDesDroites.ogv (9.3 MB) | 41.0 s | CC BY-SA 4.0 |
+| Everest_April_18th_2014_Massive_Avalanche_Sweeps.webm (5.5 MB) | 94.3 s | CC BY 3.0 |
+- Total: ~221 s de avalancha real. PENDIENTE: anotar intervalos (tarea puntual humana, ~10 min).
+
+## Distractores
+- `data/distractors/clouds/`: 7 imgs Mt Shasta con nieve+nubes (CC0/CC BY-SA).
+- `data/distractors/fog/`: 205 imgs Zenodo (vis<1000m, CC-BY-4.0, dominio URBANO: robustez a velo, no calibracion).
+- `data/distractors/blizzard/`: 2 imgs Zenodo (Dic, T<=1C, vis<3000m + viento/precip, verificado visual).
+- `data/distractors/clear_mountain/`: vacio (pendiente USGS o frames INAIGEM despejados).
+
+## Negativos de video — `data/external/timelapse_neg/ufs_2026-11-25/` (36 stills, 5 cámaras)
+- Ventisca/ladera cargada Zugspitze. Armar timelapse a 2 FPS para Baseline B.
+
+## Zenodo visibilidad — `data/external/visibility_zenodo/images.zip` (187 MB, CC-BY-4.0)
+- PENDIENTE: filtrar niebla/nieve por csv/metadata → `data/distractors/fog|blizzard/`.
+
+## Huecos (requieren humano o permiso)
+- `data/distractors/` fog/blizzard/clear_mountain: tras filtrar Zenodo + USGS.
+- `data/inaigem_extended/`: carta INAIGEM (docs/CARTA_INAIGEM.md).
+- DRAD: mail enviado o no (docs/EMAIL_DRAD.md).
+- SWIMCAT: formulario jotform (2 min, tarea puntual humana).
