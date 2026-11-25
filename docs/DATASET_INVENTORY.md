@@ -25,7 +25,15 @@
 ## Zenodo visibilidad — `data/external/visibility_zenodo/images.zip` (187 MB, CC-BY-4.0)
 - PENDIENTE: filtrar niebla/nieve por csv/metadata → `data/distractors/fog|blizzard/`.
 
+## SkyFinder (descartado por muestreo, 25/11/2026)
+- 3 zips muestra (858/3888/4795): parking playa nocturno + campus, sin nieve ni
+  montana. Camaras mayormente urbanas/costeras; sin mapa de camaras nevadas no
+  compensa. Revisitar solo con lista de IDs de montana del paper.
+
 ## Huecos (requieren humano o permiso)
+- 3 zips muestra (858/3888/4795): parking playa nocturno + campus, sin nieve ni
+  montaña. Cámaras mayormente urbanas/costeras; sin mapa de cámaras nevadas no
+  compensa. Revisitar solo con lista de IDs de montaña del paper.
 - `data/distractors/` fog/blizzard/clear_mountain: tras filtrar Zenodo + USGS.
 - `data/inaigem_extended/`: carta INAIGEM (docs/CARTA_INAIGEM.md).
 - DRAD: mail enviado o no (docs/EMAIL_DRAD.md).
