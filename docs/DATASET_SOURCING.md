@@ -35,7 +35,40 @@ no trámite.
 - **DRAD 2026** (doi 10.1016/j.coldregions.2026.104876): pedir dataset de videos + escenas difíciles. Sin respuesta → no bloquearse.
 - **AvalMapper Lim et al. 2026** (dron/post-evento): secundario, no es video de evento.
 
-## NO usar sin verificar
+## Búsqueda oblicua (25/11/2026): avalancha como UNA clase entre fenómenos
+
+Estrategia: no buscar "avalancha" sino taxonomías paraguas (desastres,
+escenas dinámicas, nieve-montaña, SAR) donde rescatarla como clase.
+
+### Verificación HF (25/11/2026, API + Files; nada inventado)
+| Dataset | Modalidad real | Licencia | Veredicto |
+|---|---|---|---|
+| **ZenithsArch/Avalanche_balanced_dataset** | Fotos RGB terrestres (UIBK + `aug_*`), 7548 train, SOLO 2 filas val | NO declarada (README vacío) | Único útil directo; 9 GB descarga. Exige split propio + verificar licencia y fuga por aumento |
+| sasudo2/landslides | Satélite Planet (237k imgs, 177 GB, sin clases mapeables) | NO declarada | Descartado (dominio + volumen) |
+| syeddhasnainn/landslide-uav-all | Segmentación aérea (13.4k pares, 8.8 GB) | NO declarada | Descartado (no es clasificación terrestre) |
+
+### Confirmados con clase avalancha explícita
+| Fuente | Contenido | Licencia | Estado |
+|---|---|---|---|
+| **VIDI** (github.com/vididataset/VIDI, Sesver et al. IVMSP 2022) | 4534 clips, clase `snowslide avalanche` (~107) + confundibles (`landslide`, `rockfall`, `mudslide`, `ice_storm`, `snow_covered`, `fog`) | CC BY-NC-ND 4.0 (videos: YouTube original) | Descargando (`scripts/fetch_vidi.py`, 360p, secciones) |
+| **Incidents / Incidents1M** (MIT) | 1.1M / 1.8M fotos, clase `snowslide avalanche` | Imágenes según origen; formulario MIT | Pendiente (fotos, volumen útil ~10k avalancha) |
+| **Maryland dynamic scenes** | 13 clases × 10 videos, incluye `avalanche` | Investigación | Sitio caído: buscar espejo o contactar autores |
+| **ZenithsArch/Avalanche_balanced_dataset** (HF) | UIBK reempaquetado: 7548 ej. balanceados glide/loose/none/slab | SIN declarar (no usar sin verificar) | Candidato, verificar licencia |
+
+### Distractores/fondos verificados
+| Fuente | Contenido | Licencia |
+|---|---|---|
+| **SkyFinder** (Zenodo 5884485, DOI 10.5281/zenodo.5884485) | 90k fotos 53 webcams + máscaras cielo/suelo | CC-BY-4.0 (zips por cámara, 30–585 MB c/u) |
+| **YUP++** (York, cse.yorku.ca/vision/WebShare/YUP++.zip) | 20 clases × 60 videos 5 s (incl. `snowing`), cámara fija+móvil | Investigación |
+| **Kinetics/UCF101** | Clips esquí/snowboard (deporte nieve, sin avalancha) | Anotaciones CC-BY; videos YouTube |
+
+### SAR/satélite (robustez multifuente, no video terrestre)
+Hafner/ETH SPOT outlines (EnviDat, 18k+6k avalanchas), Kneib S1 Zenodo 10895011
+(CC-BY-4.0), Bianchi-Grahn Noruega 4507 SAR, Copernicus libre. Vía futura, no hoy.
+
+### Catálogos fecha+lugar (para minería dirigida de footage)
+CAIC Colorado (API MIT + assets media), SLF Suiza (CC-BY), Avalanche Canada MIN,
+EAWS. Permiten pipeline evento → búsqueda de video → pareo S1/S2.
 
 SkyFinder (repos caídos), CCSN/Snow100K/WADS (sin registro verificado), AMOS/EarthCam
 (TOS restrictivo), Kaggle avalanche (tabular o login), noticias Andina/TV (copyright),
