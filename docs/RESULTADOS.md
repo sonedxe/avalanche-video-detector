@@ -1,7 +1,8 @@
 # Avance de tesis — estado al 25/11/2026
 
 Documento para supervisor. Todo lo reportado está respaldado por scripts y
-artefactos en el repositorio; nada es estimado.
+artefactos en el repositorio; nada es estimado. **El informe con las figuras es
+`docs/INFORME.md`.**
 
 ## 1. Qué se construyó (software)
 
@@ -12,7 +13,7 @@ artefactos en el repositorio; nada es estimado.
 | Entrenamiento reproducible | `scripts/train_image_classifier.py` (AMP, early stopping, split por video) |
 | Cabeza temporal (Baseline B) | Implementada (GRU) + índice de clips sin fuga; falta entrenar |
 | Evaluación formal | `scripts/evaluate.py`: métricas video + evento + IoU + MAE |
-| Tests | 28 pruebas automatizadas en verde |
+| Tests | 30 pruebas automatizadas en verde |
 
 ## 2. Dataset (en bloque, trazable)
 
@@ -51,6 +52,7 @@ incluido el video 005 sin evento). Es el hallazgo que justifica la fase temporal
 
 ## 4. Figuras y artefactos
 
+- `docs/figs/` — figuras del informe (versionadas).
 - `outputs/eval/figure.png` — curvas de score de ambos modelos con verdad de campo.
 - `outputs/eval/report.md` y `metrics.json` — tablas completas.
 - `outputs/exp1/inspection/` — hojas de contacto con timestamps y scores.

@@ -21,7 +21,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-FIG = ROOT / "outputs/eval/figs"
+FIG = ROOT / "docs/figs"
 
 import matplotlib  # noqa: E402
 
@@ -302,7 +302,7 @@ def fig_pipeline() -> Path:
         x = i * 2.3 + 0.15
         ax.add_patch(FancyBboxPatch((x, 0.55), 1.95, 0.9, boxstyle="round,pad=0.06",
                                     fc="white", ec=BLUE if i % 2 == 0 else GREEN, lw=1.6))
-        ax.text(x + 0.97, 1.13, title, ha="center", va="center", fontsize=10,
+        ax.text(x + 0.97, 1.13, title, ha="center", va="center", fontsize=9.5,
                 color=INK, fontweight="bold")
         ax.text(x + 0.97, 0.80, sub, ha="center", va="center", fontsize=8, color=MUTED)
         if i < len(steps) - 1:
