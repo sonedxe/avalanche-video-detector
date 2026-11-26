@@ -68,10 +68,11 @@ def main() -> int:
     # --- Dos curvas: el caso que funciona y el que no ---
     sup = curves(ROOT / "outputs/exp-supervised/score_curves_supervised.csv")
     panels = [
-        ("video_002 · SÍ hay avalancha (2–8 s)", "video_002.mp4", (2.0, 8.0), GREEN),
-        ("video_005 · NO hay avalancha", "video_005.mp4", None, RED),
+        ("video_002 · SÍ hay avalancha (2–8 s)", "video_002.mp4", (2.0, 8.0), GREEN,
+         (0.0, 38.6)),
+        ("video_005 · NO hay avalancha", "video_005.mp4", None, RED, (0.0, 410.6)),
     ]
-    for i, (title, video, truth, color) in enumerate(panels):
+    for i, (title, video, truth, color, reported) in enumerate(panels):
         ax = fig.add_axes((0.075 + i * 0.47, 0.10, 0.38, 0.34))
         ax.set_facecolor("white")
         for s in ("top", "right"):
@@ -81,15 +82,23 @@ def main() -> int:
         ts, ss = sup[video]
         ax.plot(ts, ss, lw=2.0, color=BLUE)
         ax.axhline(0.6, color=RED, ls="--", lw=1.4)
-        ax.text(ts[-1], 0.615, "umbral 0.6", ha="right", va="bottom", fontsize=9, color=RED)
+        ax.text(0.5, 0.585, "umbral 0.6", ha="left", va="top", fontsize=9, color=RED)
         if truth:
-            ax.axvspan(truth[0], truth[1], color=GREEN, alpha=0.25, lw=0)
-            ax.text(sum(truth) / 2, 0.08, "avalancha real", ha="center", fontsize=9,
-                    color=GREEN, fontweight="bold")
+            ax.axvspan(truth[0], truth[1], color=GREEN, alpha=0.30, lw=0)
+            ax.text(sum(truth) / 2, 0.36, "avalancha real\n2–8 s", ha="center", va="center",
+                    fontsize=9, color=GREEN, fontweight="bold",
+                    bbox=dict(fc="white", ec="none", alpha=0.75, pad=1.5))
         else:
-            ax.text(ts[len(ts) // 2], 0.06, "aquí no hay nada", ha="center", fontsize=10,
+            ax.text(ts[len(ts) // 2], 0.30, "aquí no hay nada", ha="center", fontsize=10,
                     color=RED, fontweight="bold")
-        ax.set_ylim(0, 1)
+        # Barra de lo que el sistema REPORTA (arriba de la curva)
+        ax.add_patch(FancyBboxPatch((reported[0], 0.90), reported[1] - reported[0], 0.055,
+                                    boxstyle="square,pad=0", fc=AMBER, ec="none"))
+        ax.text((reported[0] + reported[1]) / 2, 0.965,
+                "lo que reporta el sistema: TODO el video" if truth else
+                "lo que reporta: TODO el video, sin haber nada",
+                ha="center", va="bottom", fontsize=9, color=AMBER, fontweight="bold")
+        ax.set_ylim(0, 1.12)
         ax.set_title(title, fontsize=12.5, color=color if truth else INK, fontweight="bold")
         ax.set_xlabel("segundos", fontsize=9, color=MUTED)
         ax.tick_params(labelsize=9, colors=MUTED)
