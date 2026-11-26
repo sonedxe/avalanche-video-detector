@@ -94,6 +94,11 @@ hay evidencia a favor ni en contra de esa parte del objetivo.
 
 ## 4. OE3 — Evaluación: qué dicen los números
 
+Se probaron **dos variantes de transfer learning** con el mismo backbone y los mismos
+datos: **A1** con el cuerpo congelado (*feature extraction*) y **A2** ajustando el último
+bloque (*fine-tuning*). La comparación responde a si conviene adaptar las features al
+dominio andino.
+
 Se compararon los dos modelos con el mismo pipeline y los mismos umbrales, sobre los
 6 videos anotados.
 
@@ -112,30 +117,37 @@ gris = SigLIP zero-shot, azul = modelo supervisado, línea roja = umbral 0.6.*
 
 ### Resultados
 
-| Métrica | SigLIP zero-shot | ResNet50 supervisado | Regla trivial "siempre avalancha" |
-|---|---|---|---|
-| Recall de video | 0.40 | 1.00 | 1.00 |
-| Precisión de video | 1.00 | 0.83 | 0.83 |
-| F1 de video | 0.57 | 0.91 | 0.91 |
-| Eventos localizados | 1 de 5 | 4 de 5 | 5 de 5 (todo el video) |
-| IoU medio | 0.49 | 0.30 | ≈0.3 |
-| Error medio en el inicio | 5.9 s | 9.0 s | — |
-| Error medio en el final | 5.7 s | 31.0 s | — |
+| Métrica | SigLIP zero-shot | A1 ResNet50 congelado | A2 ResNet50 fine-tuning | Regla trivial "siempre avalancha" |
+|---|---|---|---|---|
+| Recall de video | 0.40 | 1.00 | 0.60 | 1.00 |
+| Precisión de video | 1.00 | 0.83 | 0.75 | 0.83 |
+| F1 de video | 0.57 | 0.91 | 0.67 | 0.91 |
+| Eventos localizados | 1 de 5 | 4 de 5 | 3 de 5 | 5 de 5 (todo el video) |
+| IoU medio | 0.49 | 0.30 | 0.29 | ≈0.3 |
+| Error medio en el inicio | 5.9 s | 9.0 s | 5.4 s | — |
+| Error medio en el final | 5.7 s | 31.0 s | 39.7 s | — |
+| Falsos positivos temporales | 0 | 2 | 1 | — |
 
 ### Qué significa, sin adornos
 
-1. **La comparación con la regla trivial es la clave.** Como 5 de los 6 videos contienen
-   avalancha, un sistema que responda siempre "sí" obtiene exactamente F1 0.91. El modelo
-   supervisado obtiene **el mismo valor**, así que en esta muestra **no demuestra haber
-   aprendido a distinguir**: se volvió permisivo.
-2. **La localización empeora.** El error medio en el final pasa de 5.7 s a 31 s porque
-   predice segmentos que cubren el video entero. El único caso bien delimitado del
-   zero-shot (`video_006`) se pierde.
-3. **Hay una mejora real, pero es parcial.** El zero-shot solo encontraba 1 de 5 eventos;
-   el supervisado encuentra 4 de 5. Es un avance en sensibilidad, logrado a costa de
-   precisión, que es justamente el compromiso que el OE3 pide medir.
-4. **El falso positivo está identificado.** `video_005` (410 s de nubosidad sin evento
-   visible) se marca completo como avalancha. Ese caso es el objeto directo del OE4.
+1. **A1 no discrimina: su F1 0.91 es el de la regla trivial.** Como 5 de los 6 videos
+   contienen avalancha, responder siempre "sí" da exactamente ese valor. A1 acierta por
+   permisivo, no por listo.
+2. **A2 es el primer modelo que dice "no", y ahora se ve el verdadero compromiso.**
+   Al ajustar `layer4` con las fotos alpinas mejora en su dominio (F1 test 0.837 frente a
+   0.803) y **baja los falsos positivos de 2 a 1**; pero omite 2 de los 5 eventos
+   (`video_001` y `video_003`, justamente las avalanchas más pequeñas y lejanas) y mantiene
+   el falso positivo de `video_005`. Es decir: pasa de gritar siempre a gritar menos y
+   equivocarse distinto.
+3. **Ninguna de las dos variantes resuelve la localización.** El error medio en el final es
+   de 31 s (A1) y 39.7 s (A2): ambas marcan tramos mucho más largos que el real.
+4. **El falso positivo sigue identificado.** `video_005` (410 s de nubosidad sin evento)
+   se reporta como avalancha en las dos variantes. Ese caso es el objeto directo del OE4.
+
+![Comparativa A1 vs A2](docs/figs/fig_a1_vs_a2.png)
+
+*Figura 8. Transfer learning con backbone congelado (A1) frente a ajuste fino del último
+bloque (A2). Datos reales: test UIBK y los 6 videos INAIGEM.*
 
 ---
 

@@ -163,10 +163,19 @@ def make_figure(gt: dict, sup: dict) -> None:
 
 
 def main() -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Evaluar resultados vs verdad de campo")
+    ap.add_argument("--zero-dir", default="outputs/exp1")
+    ap.add_argument("--sup-dir", default="outputs/exp-supervised")
+    ap.add_argument("--out-dir", default="outputs/eval")
+    args = ap.parse_args()
+
+    OUT = (ROOT / args.out_dir)
     OUT.mkdir(parents=True, exist_ok=True)
     gt = yaml.safe_load((ROOT / "annotations/manifest.yaml").read_text(encoding="utf-8"))["videos"]
-    zero = evaluate(load_json_results(ROOT / "outputs/exp1"), gt)
-    sup = evaluate(load_json_results(ROOT / "outputs/exp-supervised"), gt)
+    zero = evaluate(load_json_results(ROOT / args.zero_dir), gt)
+    sup = evaluate(load_json_results(ROOT / args.sup_dir), gt)
     (OUT / "metrics.json").write_text(
         json.dumps({"zero_shot": zero, "supervised": sup}, indent=2), encoding="utf-8")
 
