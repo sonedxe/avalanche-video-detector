@@ -95,10 +95,17 @@ def main() -> int:
         return 2
     print(f"train_items={len(train_items)} test_items={len(test_items)}")
 
+    freeze = cfg.get("freeze_backbone", True)
+    if freeze == "partial":
+        freeze = "partial"
+    else:
+        freeze = bool(freeze)
     model = build_frame_model(cfg.get("backbone", "resnet50"),
                               bool(cfg.get("pretrained", True)),
-                              bool(cfg.get("freeze_backbone", True)))
-    print(f"parametros_entrenables={count_trainable(model)}")
+                              freeze,
+                              num_classes=int(cfg.get("num_classes", 1)),
+                              unfreeze_prefixes=cfg.get("unfreeze_prefixes"))
+    print(f"parametros_entrenables={count_trainable(model)} (freeze={freeze})")
 
     if args.dry_run:
         model.eval()
@@ -138,9 +145,12 @@ def main() -> int:
     n_pos = sum(y for _, y in train_items)
     pos_weight = torch.tensor([(len(train_items) - n_pos) / max(n_pos, 1)], device=device)
     criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
-    trainable = [p for p in model.parameters() if p.requires_grad]
-    opt = torch.optim.AdamW(trainable, lr=float(cfg.get("lr", 3e-4)),
-                            weight_decay=float(cfg.get("weight_decay", 1e-4)))
+    # Learning rate diferenciado: cabeza mas alto que backbone descongelado.
+    from avalanche_detector.training.model import param_groups
+
+    groups = param_groups(model, lr_head=float(cfg.get("lr", 3e-4)),
+                          lr_backbone=float(cfg.get("lr_backbone", 3e-5)))
+    opt = torch.optim.AdamW(groups, weight_decay=float(cfg.get("weight_decay", 1e-4)))
     use_amp = bool(cfg.get("amp", True)) and device == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     model.to(device)

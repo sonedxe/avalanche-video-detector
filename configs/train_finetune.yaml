@@ -1,0 +1,24 @@
+# Baseline A2 — transfer learning con FINE-TUNING parcial.
+# Mismo backbone y mismos datos que A1, pero se descongela layer4 con lr bajo.
+# Objetivo: medir si adaptar las features al dominio andino mejora sobre A1.
+data_root: "data/external/uibk_avalanches"
+task: "binary"
+backbone: "resnet50"
+pretrained: true
+
+freeze_backbone: "partial"       # feature extraction = true; fine-tuning total = false
+unfreeze_prefixes: ["layer4"]    # ultimo bloque residual (~7.9M parametros)
+lr: 3.0e-4                       # cabeza
+lr_backbone: 3.0e-5              # backbone descongelado (10x menor)
+
+image_size: 224
+batch_size: 16                   # menor por memoria al descongelar layer4
+epochs: 12
+weight_decay: 1.0e-4
+val_fraction: 0.15
+seed: 42
+num_workers: 4
+device: "auto"
+amp: true
+output_dir: "outputs/train/baseline-a2"
+early_stopping_patience: 4
