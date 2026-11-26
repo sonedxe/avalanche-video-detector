@@ -30,6 +30,30 @@ un modelo que ya sabe ver imágenes y lo especializa en este problema.
 
 ---
 
+## Cómo decide cuándo empieza y cuándo termina
+
+El sistema usa **dos umbrales**, no uno:
+
+- **Empieza** cuando la línea sube de **0.6**.
+- **Termina** cuando la línea baja de **0.4**.
+
+Se usan dos valores distintos para que un parpadeo de un segundo no abra y cierre
+eventos a cada rato.
+
+![Cómo se forma el intervalo](docs/figs/fig_como_se_forma_intervalo.png)
+
+*Figura 2. Arriba, cómo debería comportarse la señal: sube solo durante el evento y baja
+después. Abajo, lo que hace hoy con `video_002`: la línea nunca baja de 0.4, así que el
+evento no se cierra nunca y se reporta hasta el final del video. El panel de arriba es
+esquemático; el de abajo son datos reales.*
+
+**Por qué pasa esto:** el modelo mira fotos sueltas. Para él, una nube de nieve quieta se
+parece tanto a una avalancha como una nube en movimiento; de hecho, en `video_005` (sin
+evento) puntúa **más alto** (0.62–0.70) que en `video_001`, donde sí hay una avalancha
+pequeña (0.60–0.65). No está midiendo movimiento: está midiendo "cantidad de masa blanca".
+
+---
+
 ## Qué pasó con tus 6 videos
 
 | Lo que queremos | Antes (modelo genérico) | Ahora (modelo enseñado) |
