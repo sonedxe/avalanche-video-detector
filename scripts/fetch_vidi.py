@@ -21,6 +21,24 @@ CLASSES = ["snowslide_avalanche", "landslide", "rockslide_rockfall",
            "mudslide_mudflow", "ice_storm", "snow_covered", "fog"]
 
 
+def _ffmpeg_dir() -> str:
+    """Directorio del ffmpeg incluido por imageio-ffmpeg (evita instalarlo aparte)."""
+    from pathlib import Path as _P
+
+    try:
+        import imageio_ffmpeg
+
+        exe = _P(imageio_ffmpeg.get_ffmpeg_exe())
+        link = exe.parent / "ffmpeg.exe"
+        if not link.exists():
+            import shutil as _sh
+
+            _sh.copy2(exe, link)
+        return str(exe.parent)
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--classes", default=",".join(CLASSES))
@@ -49,11 +67,11 @@ def main() -> int:
         rows = list(csv.DictReader(csv_path.read_text(encoding="utf-8").splitlines()))
         print(f"== {cls}: {len(rows)} clips", flush=True)
         for i, r in enumerate(rows):
-            if args.max and i >= args.max:
-                break
             yid = r["youtube_id"].strip()
             if public and (cls, yid) not in public:
                 continue
+            if args.max and done + len(failures) >= args.max * len(wanted):
+                break
             t0, t1 = r["time_start"].strip(), r["time_end"].strip()
             dest = out_dir / f"{yid}_{t0}-{t1}.mp4"
             if dest.exists() and dest.stat().st_size > 0:
@@ -61,7 +79,10 @@ def main() -> int:
                 continue
             cmd = [sys.executable, "-m", "yt_dlp", "--no-warnings", "--no-progress",
                    "--js-runtimes", "node",
-                   "-f", "bv*[height<=360]+ba/b[height<=360]/b",
+                   "--ffmpeg-location", _ffmpeg_dir(),
+                   "--merge-output-format", "mp4",
+                   "--retries", "3", "--fragment-retries", "3",
+                   "-f", "bv*[height<=1080]+ba/bv*[height<=1080]+ba/b",
                    "--download-sections", f"*{t0}-{t1}", "--force-keyframes-at-cuts",
                    "-o", str(dest), f"https://www.youtube.com/watch?v={yid}"]
             p = subprocess.run(cmd, capture_output=True, text=True)

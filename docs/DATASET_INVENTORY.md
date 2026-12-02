@@ -1,4 +1,25 @@
-# Inventario dataset en bloque (25/11/2026) — conteos verificados en disco
+# Inventario dataset en bloque — conteos verificados en disco (02/12/2026)
+
+## VIDI — clases de fenómenos (video) — `data/external/vidi/`
+Descarga completada: **465 clips, 1.47 GB**, secciones anotadas de YouTube,
+resolución variable (1280×720 a 1920×1080).
+
+| Clase | Clips | Rol en la tesis |
+|---|---|---|
+| snowslide_avalanche | 33 | Positivos reales de avalancha |
+| snow_covered | 90 | Distractor: nieve sin evento |
+| fog | 90 | Distractor: niebla |
+| ice_storm | 50 | Distractor: hielo |
+| rockslide_rockfall | 83 | Confundible: deslizamiento de rocas |
+| mudslide_mudflow | 72 | Confundible: flujo de lodo |
+| landslide | 47 | Confundible: deslizamiento |
+
+- 5 clips no descargables (403 del servidor; videos restringidos). Registro en `failures.csv`.
+- **Caveat verificado por muestreo visual:** varias clases están filmadas en entorno
+  **urbano** (calle con niebla, estatua nevada). Sirven para aprender "masa blanca no
+  equivale a avalancha", pero **no** para calibrar escenas de montaña.
+- Licencia: código y anotaciones CC BY-NC-ND 4.0 (Sesver et al., IVMSP 2022);
+  los videos mantienen la licencia original de YouTube. Uso académico.
 
 ## Fotos UIBK (bootstrap frames) — `data/external/uibk_avalanches/`
 - glide 716 / loose 416 / slab 1887 / none 1071 = 4090 fotos
@@ -31,10 +52,7 @@
   compensa. Revisitar solo con lista de IDs de montana del paper.
 
 ## Huecos (requieren humano o permiso)
-- 3 zips muestra (858/3888/4795): parking playa nocturno + campus, sin nieve ni
-  montaña. Cámaras mayormente urbanas/costeras; sin mapa de cámaras nevadas no
-  compensa. Revisitar solo con lista de IDs de montaña del paper.
-- `data/distractors/` fog/blizzard/clear_mountain: tras filtrar Zenodo + USGS.
+- `data/distractors/clear_mountain/`: vacío (pendiente USGS o frames INAIGEM despejados).
 - `data/inaigem_extended/`: carta INAIGEM (docs/CARTA_INAIGEM.md).
 - DRAD: mail enviado o no (docs/EMAIL_DRAD.md).
 - SWIMCAT: formulario jotform (2 min, tarea puntual humana).
