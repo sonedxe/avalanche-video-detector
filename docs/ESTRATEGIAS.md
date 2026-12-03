@@ -73,11 +73,57 @@ siempre por video completo, nunca por frames.
 
 | # | Estrategia | Estado | Nota |
 |---|-----------|--------|------|
-| 1 | Negativos estructurados + multi-clase (§3) | Siguiente | Barato, ataca el FP de 410 s en 005 |
-| 2 | ROI de zona avalanchable (§1.1) | Tras 1 | Manual por cámara; recorta FPs de cielo/lago |
-| 3 | Cabeza temporal GRU / movimiento (§1.4) | Implementada, por entrenar | Distingue polvo que crece-disipa vs nube estática |
-| 4 | Recalibración de umbral por dominio | Con 1+3 | El 0.6 heredado del zero-shot ya no vale |
-| 5 | Síntomas previos / riesgo (§1.2) | Futuro | Requiere meteo; posible alerta temprana |
+| 1 | Negativos estructurados + multi-clase (§3) | En curso | Dataset VIDI descargado (465 clips, 7 clases) |
+| 2 | Estabilización previa al movimiento (§6) | Implementada | Necesaria: clips de YouTube son con cámara en mano |
+| 3 | ROI de zona avalanchable (§1.1) | Tras 1 | Manual por cámara; recorta FPs de cielo/lago |
+| 4 | Cabeza temporal GRU / movimiento (§1.4) | Implementada, por entrenar | Distingue polvo que crece-disipa vs nube estática |
+| 5 | Recalibración de umbral por dominio | Con 1+4 | El 0.6 heredado del zero-shot ya no vale |
+| 6 | CAM / Grad-CAM para zonas (§6.3) | Propuesta | Evidencia visual para tesis y defensa |
+| 7 | Clasificación de material (nieve/agua/barro) | Propuesta | Se solapa con multi-clase: landslide/mudslide ya son clases |
+| 8 | Síntomas previos / riesgo (§1.2) | Futuro | Requiere meteo; posible alerta temprana |
+
+## 6. Preprocesamiento, estabilización y evidencia visual (nuevo, 02/12/2026)
+
+Ideas aportadas por el tesista. Se registran con su estado real.
+
+### 6.1 Filtros y preprocesamiento
+- Normalización de entrada (ya implementada: ImageNet mean/std).
+- Filtros de suavizado/denoising antes de features de movimiento (propuesto).
+- **Pendiente de evaluar**: si el preprocesamiento mejora o borra señal de polvo fino
+  (riesgo real: un blur agresivo elimina la textura que distingue nieve en suspensión).
+
+### 6.2 Estabilización (implementada)
+Problema concreto: si la cámara tiembla o hay viento, **todo el cuadro se mueve** y
+cualquier detector de movimiento gritaría "avalancha". En webcam fija es menor, pero los
+clips de VIDI son de YouTube con cámara en mano, así que es obligatorio antes de usar
+flujo óptico.
+
+Implementación sin dependencias nuevas (`preprocess.py`): correlación de fase con FFT
+para estimar desplazamiento global entre fotogramas, compensación por `roll` y recorte
+común. Tests sintéticos verifican que recupera un desplazamiento conocido y que alinea
+la secuencia.
+
+### 6.3 Identificación de zonas (CAM / Grad-CAM)
+- Propósito: mostrar **dónde** mira el modelo, no solo cuánto puntúa.
+- Uso en tesis: figuras de evidencia para el jurado y para depurar falsos positivos
+  (si el CAM se activa en el cielo, el modelo está mirando lo que no debe).
+- Estado: propuesto; se implementa cuando la multi-clase esté entrenada, porque el CAM
+  sobre un modelo mal calibrado confunde más de lo que ayuda.
+
+### 6.4 Clasificación de material principal (nieve / agua / barro)
+Se solapa con la cabeza multi-clase ya en construcción: `landslide` y `mudslide_mudflow`
+de VIDI son exactamente las clases "barro/tierra". Añadir "agua" requeriría una fuente
+nueva; no es prioritario porque el objetivo es avalancha de nieve.
+
+### 6.5 Seguimiento de píxeles / familias de píxeles
+- Es la base de la cabeza temporal: en vez de mirar fotogramas sueltos, mirar cómo se
+  desplaza un grupo de píxeles blancos entre fotogramas.
+- Requiere 6.2 (estabilización) primero; si no, el movimiento de cámara contamina la señal.
+- Estado: la cabeza temporal ya existe (GRU sobre features); el flujo óptico explícito
+  queda como alternativa a comparar.
+
+**Orden recomendado:** multi-clase → estabilización aplicada a VIDI → cabeza temporal →
+CAM para evidencia → ROI por cámara.
 
 ## 5. Resultados que ya sostienen estas decisiones (no repetir experimentos)
 
