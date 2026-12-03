@@ -51,7 +51,7 @@ def make_figure(version: str, label: str, curves: dict, summary: dict, note: str
 
     gt = yaml.safe_load((ROOT / "annotations/manifest.yaml").read_text(encoding="utf-8"))["videos"]
     fig, axes = plt.subplots(2, 3, figsize=(15, 7.6), facecolor=BG)
-    fig.suptitle(f"{version} · {label}", fontsize=15, fontweight="bold", color=INK)
+    fig.suptitle(f"{version} · {label}", fontsize=15, fontweight="bold", color=INK, y=0.985)
     for ax, (video, g) in zip(axes.flat, gt.items()):
         ax.set_facecolor("white")
         for s in ("top", "right"):
@@ -75,9 +75,9 @@ def make_figure(version: str, label: str, curves: dict, summary: dict, note: str
     txt = (f"F1 video {summary.get('video_f1', 0):.3f}  ·  recall eventos "
            f"{summary.get('event_recall', 0):.2f}  ·  IoU {summary.get('event_iou_mean')}  ·  "
            f"FP temporales {summary.get('temporal_fp')}")
-    fig.text(0.5, 0.955, txt, ha="center", fontsize=10.5, color=MUTED)
+    fig.text(0.5, 0.938, txt, ha="center", fontsize=10.5, color=MUTED)
     fig.text(0.5, 0.012, note, ha="center", fontsize=9.5, color=MUTED)
-    fig.tight_layout(rect=(0, 0.03, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.03, 1, 0.92))
     PROG.mkdir(parents=True, exist_ok=True)
     out = PROG / f"{version}.png"
     fig.savefig(out, dpi=145, facecolor=BG)
@@ -125,7 +125,7 @@ def main() -> int:
     ap.add_argument("--version", required=True)
     ap.add_argument("--label", required=True)
     ap.add_argument("--curves", required=True)
-    ap.add_argument("--metrics", required=True, help="JSON con {supervised:{summary}}")
+    ap.add_argument("--metrics", default="", help="JSON de evaluate.py (opcional si usas --summary-json)")
     ap.add_argument("--note", default="")
     ap.add_argument("--summary-json", default=None,
                     help="JSON plano con las métricas (si no viene de evaluate.py)")
