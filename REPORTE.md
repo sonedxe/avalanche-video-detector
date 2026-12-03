@@ -117,37 +117,55 @@ gris = SigLIP zero-shot, azul = modelo supervisado, línea roja = umbral 0.6.*
 
 ### Resultados
 
-| Métrica | SigLIP zero-shot | A1 ResNet50 congelado | A2 ResNet50 fine-tuning | Regla trivial "siempre avalancha" |
-|---|---|---|---|---|
-| Recall de video | 0.40 | 1.00 | 0.60 | 1.00 |
-| Precisión de video | 1.00 | 0.83 | 0.75 | 0.83 |
-| F1 de video | 0.57 | 0.91 | 0.67 | 0.91 |
-| Eventos localizados | 1 de 5 | 4 de 5 | 3 de 5 | 5 de 5 (todo el video) |
-| IoU medio | 0.49 | 0.30 | 0.29 | ≈0.3 |
-| Error medio en el inicio | 5.9 s | 9.0 s | 5.4 s | — |
-| Error medio en el final | 5.7 s | 31.0 s | 39.7 s | — |
-| Falsos positivos temporales | 0 | 2 | 1 | — |
+| Métrica | SigLIP zero-shot | A1 congelado | A2 fine-tuning | **v4 multi-clase** | Regla trivial |
+|---|---|---|---|---|---|
+| Recall de video | 0.40 | 1.00 | 0.60 | 0.80 | 1.00 |
+| Precisión de video | 1.00 | 0.83 | 0.75 | **1.00** | 0.83 |
+| F1 de video | 0.57 | 0.91 | 0.67 | **0.89** | 0.91 |
+| Eventos localizados | 1 de 5 | 4 de 5 | 3 de 5 | 3 de 5 | 5 de 5 |
+| IoU medio | 0.49 | 0.30 | 0.29 | **0.37** | ≈0.3 |
+| Error medio en el inicio | 5.9 s | 9.0 s | 5.4 s | 12.3 s | — |
+| Error medio en el final | 5.7 s | 31.0 s | 39.7 s | **11.7 s** | — |
+| Falsos positivos temporales | 0 | 2 | 1 | 1 | — |
+| ¿Falsa alarma en video_005? | no | **sí** | **sí** | **no** | sí |
+
+**v4 es la primera versión que cumple el criterio visual:** en `video_005` la curva se queda
+por debajo del umbral (máximo 0.53) y no genera alarma. Además mejora el error de fin de
+31 s a 11.7 s y el IoU de 0.30 a 0.37.
+
+**Pero el precio es alto y hay que decirlo:** `video_002`, que es la avalancha más evidente
+del conjunto, cae a 0.05 y se declara "sin avalancha". La razón probable es que la clase
+`avalancha` del entrenamiento está dominada por fotos estáticas de UIBK, mientras que las
+clases rivales (niebla, nieve) sí incluyen video. El modelo aprendió a asociar "nube en
+movimiento" con `fog` en lugar de con `avalanche`. Es un problema de representación de la
+clase positiva, no de arquitectura.
 
 ### Qué significa, sin adornos
 
-1. **A1 no discrimina: su F1 0.91 es el de la regla trivial.** Como 5 de los 6 videos
-   contienen avalancha, responder siempre "sí" da exactamente ese valor. A1 acierta por
-   permisivo, no por listo.
-2. **A2 es el primer modelo que dice "no", y ahora se ve el verdadero compromiso.**
-   Al ajustar `layer4` con las fotos alpinas mejora en su dominio (F1 test 0.837 frente a
-   0.803) y **baja los falsos positivos de 2 a 1**; pero omite 2 de los 5 eventos
-   (`video_001` y `video_003`, justamente las avalanchas más pequeñas y lejanas) y mantiene
-   el falso positivo de `video_005`. Es decir: pasa de gritar siempre a gritar menos y
-   equivocarse distinto.
-3. **Ninguna de las dos variantes resuelve la localización.** El error medio en el final es
-   de 31 s (A1) y 39.7 s (A2): ambas marcan tramos mucho más largos que el real.
-4. **El falso positivo sigue identificado.** `video_005` (410 s de nubosidad sin evento)
-   se reporta como avalancha en las dos variantes. Ese caso es el objeto directo del OE4.
+1. **v4 es la primera versión que no da falsa alarma en `video_005`.** Con 5 clases
+   (avalancha, niebla, hielo, deslizamiento, nieve sin evento) la curva se queda en 0.53 y
+   el sistema se calla. Es el criterio de éxito definido para esta etapa.
+2. **Pero se pasó de frenada:** `video_002`, la avalancha más notoria, cae a 0.05 y se
+   declara negativa. El modelo confunde nube de polvo en movimiento con `fog`, porque la
+   clase `avalancha` está representada sobre todo por fotos estáticas y no por video.
+3. **La localización mejoró en las versiones que sí detectan:** el error de fin baja de
+   31 s (A1) a 11.7 s (v4) y el IoU sube de 0.30 a 0.37. Sigue lejos de ser preciso, pero
+   la tendencia es la correcta.
+4. **Lectura de conjunto:** el problema dejó de ser "el modelo grita siempre" y pasó a ser
+   "el modelo no distingue bien la clase positiva". Ese es un avance de diagnóstico: ya
+   sabemos qué dato falta (videos de avalancha reales de nuestra cámara en la clase
+   positiva), en lugar de seguir ajustando umbrales a ciegas.
 
 ![Comparativa A1 vs A2](docs/figs/fig_a1_vs_a2.png)
 
 *Figura 8. Transfer learning con backbone congelado (A1) frente a ajuste fino del último
 bloque (A2). Datos reales: test UIBK y los 6 videos INAIGEM.*
+
+![v4 multi-clase](docs/figs/progreso/v4.png)
+
+*Figura 9. v4 con cabeza de 5 clases: la curva de `video_005` cae por debajo del umbral
+(no hay falsa alarma), pero `video_002` también se apaga. El historial completo de
+versiones está en `docs/PROGRESO.md`.*
 
 ---
 

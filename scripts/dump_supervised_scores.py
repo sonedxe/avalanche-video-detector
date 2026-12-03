@@ -27,11 +27,18 @@ def main() -> int:
     ap.add_argument("--checkpoint", default="outputs/train/baseline-a/best.pt")
     ap.add_argument("--out", default="outputs/exp-supervised/score_curves_supervised.csv")
     ap.add_argument("--config", default="configs/default.yaml")
+    ap.add_argument("--multiclass", action="store_true")
     args = ap.parse_args()
 
     cfg = yaml.safe_load((ROOT / args.config).read_text(encoding="utf-8"))
-    scorer = SupervisedFrameScorer(ROOT / args.checkpoint,
-                                   device=cfg.get("device", "auto"))
+    if args.multiclass:
+        from avalanche_detector.models.multiclass import MultiClassFrameScorer
+
+        scorer = MultiClassFrameScorer(ROOT / args.checkpoint,
+                                       device=cfg.get("device", "auto"))
+    else:
+        scorer = SupervisedFrameScorer(ROOT / args.checkpoint,
+                                       device=cfg.get("device", "auto"))
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="", encoding="utf-8") as f:

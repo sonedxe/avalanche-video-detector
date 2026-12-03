@@ -56,15 +56,22 @@ pequeña (0.60–0.65). No está midiendo movimiento: está midiendo "cantidad d
 
 ## Qué pasó con tus 6 videos
 
-| Lo que queremos | Antes (modelo genérico) | Ahora (modelo enseñado) |
-|---|---|---|
-| Encontrar videos con avalancha | encontró 2 de 5 | encontró **5 de 5** |
-| Decir "no hay" cuando no hay | acertó en el video sin avalancha | **falló: dijo que sí** |
-| Marcar el tramo exacto | impreciso | **peor: marca casi todo el video** |
+| Lo que queremos | Antes (zero-shot) | v2 congelado | v3 fine-tuning | v4 multi-clase |
+|---|---|---|---|---|
+| Encontrar videos con avalancha | 2 de 5 | 5 de 5 | 3 de 5 | 4 de 5 |
+| Callarse en el video sin avalancha | sí | **no** | **no** | **sí** |
+| Marcar el tramo exacto | impreciso | peor | peor | algo mejor |
 
-**El problema en una frase:** el modelo se volvió **exagerado**. Dice "avalancha" en casi
-todo, así que acierta por casualidad. Si un vigilante grita "¡ladrón!" todo el día, no
-sirve aunque de vez en cuando acierte.
+**La versión 4 es la primera que cumple tu criterio:** en `video_005` (nubosidad sin
+evento) la línea se queda por debajo del umbral y no suena la alarma. Además el error al
+marcar el final bajó de 31 s a 11.7 s.
+
+**El costo:** `video_002`, la avalancha más evidente, ahora se declara "sin avalancha"
+(0.05). El modelo confunde la nube de polvo en movimiento con niebla, porque la clase
+"avalancha" está representada sobre todo por fotos quietas y no por video.
+
+Ese es el estado real: ya no grita siempre, pero todavía no distingue bien la clase que
+importa. Y ya sabemos exactamente qué dato falta para arreglarlo.
 
 ---
 

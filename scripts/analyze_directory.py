@@ -28,10 +28,16 @@ def main() -> int:
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--checkpoint", default=None,
                     help="Checkpoint Baseline A (.pt): scorer supervisado en vez de SigLIP")
+    ap.add_argument("--multiclass", action="store_true",
+                    help="El checkpoint es multi-clase (P(avalancha) por softmax)")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    if args.checkpoint:
+    if args.checkpoint and args.multiclass:
+        from avalanche_detector.models.multiclass import MultiClassFrameScorer
+
+        shared_scorer = MultiClassFrameScorer(args.checkpoint, device=cfg.get("device", "auto"))
+    elif args.checkpoint:
         from avalanche_detector.models.supervised import SupervisedFrameScorer
 
         shared_scorer = SupervisedFrameScorer(args.checkpoint, device=cfg.get("device", "auto"))

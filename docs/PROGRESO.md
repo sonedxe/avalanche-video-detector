@@ -9,6 +9,7 @@ silencio total en `video_005` (sin avalancha).
 | **v1** | 2026-12-02 | SigLIP zero-shot (referencia) | 0.571 | 0.2 | 0.487 | 0 | [ver](figs/progreso/v1.png) |
 | **v2** | 2026-12-02 | A1 ResNet50 congelado | 0.909 | 0.8 | 0.296 | 2 | [ver](figs/progreso/v2.png) |
 | **v3** | 2026-12-02 | A2 fine-tuning de layer4 | 0.667 | 0.6 | 0.287 | 1 | [ver](figs/progreso/v3.png) |
+| **v4** | 2026-12-02 | Multi-clase 5 clases (avalancha/niebla/hielo/deslizamiento/nieve) | 0.889 | 0.6 | 0.374 | 1 | [ver](figs/progreso/v4.png) |
 
 ## Notas por versión
 
@@ -29,3 +30,9 @@ silencio total en `video_005` (sin avalancha).
 - Empieza a decir 'no' (baja FPs de 2 a 1) pero omite video_001 y video_003. Sigue marcando video_005. Mejor en fotos (0.837) que en webcam.
 
 ![v3](figs/progreso/v3.png)
+
+### v4 — Multi-clase 5 clases (avalancha/niebla/hielo/deslizamiento/nieve)
+
+- PRIMERA version que calla en video_005 (sin falsa alarma) y precision de video 1.00. Coste: omite video_002 (avalancha evidente) y descoloca video_006. Gana especificidad, pierde sensibilidad.
+
+![v4](figs/progreso/v4.png)

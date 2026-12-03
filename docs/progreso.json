@@ -44,6 +44,21 @@
       "temporal_fp": 1,
       "note": "Empieza a decir 'no' (baja FPs de 2 a 1) pero omite video_001 y video_003. Sigue marcando video_005. Mejor en fotos (0.837) que en webcam.",
       "figure": "docs/figs/progreso/v3.png"
+    },
+    {
+      "version": "v4",
+      "label": "Multi-clase 5 clases (avalancha/niebla/hielo/deslizamiento/nieve)",
+      "date": "2026-12-02",
+      "video_f1": 0.889,
+      "video_recall": 0.8,
+      "video_precision": 1.0,
+      "event_recall": 0.6,
+      "event_iou_mean": 0.374,
+      "start_err_mae_s": 12.33,
+      "end_err_mae_s": 11.67,
+      "temporal_fp": 1,
+      "note": "PRIMERA version que calla en video_005 (sin falsa alarma) y precision de video 1.00. Coste: omite video_002 (avalancha evidente) y descoloca video_006. Gana especificidad, pierde sensibilidad.",
+      "figure": "docs/figs/progreso/v4.png"
     }
   ]
 }
