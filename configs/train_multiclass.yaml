@@ -1,0 +1,22 @@
+# Cabeza multi-clase de distractores (v4).
+# Objetivo: bajar P(avalancha) en escenas de niebla/nieve/hielo/deslizamiento,
+# sobre todo en video_005, que es el falso positivo que hay que eliminar.
+data_root: "data/multiclass"
+backbone: "resnet50"
+pretrained: true
+freeze_backbone: "partial"
+unfreeze_prefixes: ["layer4"]
+lr: 3.0e-4
+lr_backbone: 3.0e-5
+
+image_size: 224
+batch_size: 24
+epochs: 10
+weight_decay: 1.0e-4
+val_fraction: 0.15
+seed: 42
+num_workers: 4
+device: "auto"
+amp: true
+output_dir: "outputs/train/multiclass"
+early_stopping_patience: 3
