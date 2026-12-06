@@ -213,29 +213,34 @@ negativo difícil y con una única cámara.
 
 | Requisito para un detector útil | Estado | Qué falta |
 |---|---|---|
-| Distinguir avalancha de nubosidad | No logrado | Negativos del mismo dominio y cabeza multi-clase |
-| Localizar inicio y fin | Parcial (4/5 eventos, bordes malos) | Modelo temporal entrenado |
-| No alarmar en videos sin evento | Falla (video_005) | Calibración de umbrales y más negativos |
+| Distinguir avalancha de nubosidad | **Logrado con v5** en 005 (0 falsas alarmas) | Confirmar en más negativos del mismo dominio |
+| Localizar inicio y fin | **Parcial: 3/5 eventos, IoU 0.54** | 2 eventos siguen sin detectarse |
+| No alarmar en videos sin evento | **Logrado en el único negativo** | Un negativo no es evidencia suficiente |
 | Generalizar a otra cámara o fuente | Sin evaluar | Videos de fuentes distintas |
 | Métricas representativas | Insuficiente (n=6) | 20–30 eventos anotados |
 
-**Valoración:** el sistema es un prototipo funcional con resultados medibles y
-reproducibles, pero **no es todavía un detector utilizable**. La distancia no es de
-arquitectura sino de datos y de calibración: faltan negativos del dominio real, una señal
-de movimiento entrenada y umbrales ajustados con esos datos.
+**Valoración:** el sistema ya **cumple el criterio de éxito definido** en el único video
+negativo y en 3 de 5 eventos, con un punto de operación de cero falsas alarmas. Eso no es
+un detector listo para producción: es un prototipo con una mejora medida, reproducible y
+estable. La distancia que queda es de **datos** (más eventos y más negativos), no de
+arquitectura; la fusión demostró que las dos señales disponibles se complementan.
+
+![Progreso](docs/figs/progreso/resumen.png)
+
+*Figura 10. Progreso medido: el metraje marcado baja de 630 s a 33 s y los eventos bien
+delimitados suben de 1 a 3 (o 4 en el punto sensible).*
 
 ---
 
 ## 7. Siguiente paso, alineado a los objetivos
 
-1. **OE2/OE4 — Cabeza multi-clase**: reentrenar con clases avalancha / nube / niebla /
-   ventisca / montaña. El código está listo; busca que el modelo aprenda a descartar la
-   nubosidad en lugar de solo reconocer avalanchas.
-2. **OE2 — Entrenar la cabeza temporal** ya implementada, para distinguir el polvo que
-   evoluciona de una nube estática.
-3. **OE1 — Ampliar a 20–30 eventos** con la INAIGEM; la carta de solicitud está redactada.
-4. **OE3 — Calibrar umbrales** con las curvas ya generadas, manteniendo el conjunto de
-   prueba separado por video.
+1. **OE3 — Validar v5 con videos nuevos.** La calibración se eligió sobre estos 6 videos,
+   así que el número es optimista; hace falta un conjunto de prueba externo.
+2. **OE2/OE1 — Recuperar los eventos no detectados** (`video_002` y `video_006`) requiere
+   más ejemplos de avalancha de esta cámara, no más ajuste de umbrales.
+3. **OE2 — Cabeza temporal sobre embeddings** (ya implementada, sin entrenar): la vía para
+   sustituir la regla de fusión por un modelo entrenado cuando haya datos.
+4. **OE1 — Ampliar a 20–30 eventos** con INAIGEM; la carta está redactada.
 
 ---
 
@@ -243,12 +248,14 @@ de movimiento entrenada y umbrales ajustados con esos datos.
 
 | Qué | Dónde |
 |---|---|
-| Métricas completas | `outputs/eval/metrics.json`, `outputs/eval/report.md` |
-| Modelo entrenado | `outputs/train/baseline-a/best.pt` |
-| Curvas de puntuación | `outputs/exp1/score_curves.csv`, `outputs/exp-supervised/score_curves_supervised.csv` |
-| Frames revisados | `outputs/exp1/inspection/` |
-| Pruebas automatizadas | 30 pruebas, todas en verde |
-| Reproducción | `scripts/train_image_classifier.py`, `scripts/evaluate.py`, `scripts/make_report_figures.py` |
+| Métricas completas | `outputs/eval-v5/metrics.json` (v5) y `outputs/eval/metrics.json` (A1) |
+| Modelos | `outputs/train/baseline-a/best.pt` (congelado), `outputs/train/baseline-a2/best.pt` (fine-tuning), `outputs/train/multiclass/best.pt` (5 clases) |
+| Resultados de v5 | `outputs/exp-v5/*.json` y `results.csv` |
+| Curvas de puntuación | `outputs/exp1/score_curves.csv`, `outputs/exp-multiclass/curves.csv` |
+| Historial de versiones | `docs/PROGRESO.md` y `docs/figs/progreso/` |
+| Experimento LOVO (negativo) | `outputs/lovo/lovo.json`, `scripts/run_lovo.py` |
+| Pruebas automatizadas | 40 pruebas, todas en verde |
+| Reproducción | `scripts/apply_fusion.py`, `scripts/fuse_signals.py`, `scripts/evaluate.py`, `scripts/make_v5_figure.py` |
 
 *Todas las cifras provienen de ejecuciones guardadas en el repositorio. No hay resultados
 simulados ni estimados. Los objetivos citados se transcribieron literalmente del
