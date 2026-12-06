@@ -27,7 +27,9 @@ def main() -> int:
 
     reg = json.loads((ROOT / "docs/progreso.json").read_text(encoding="utf-8"))
     vs = reg["versions"]
-    labels = [f"{v['version']}\n{v['label'].split('(')[0].strip()[:22]}" for v in vs]
+    SHORT = {"v1": "v1\nzero-shot", "v2": "v2\ncongelado", "v3": "v3\nfine-tuning",
+             "v4": "v4\nmulti-clase", "v5": "v5\nfusión AP", "v5s": "v5s\nfusión AS"}
+    labels = [SHORT.get(v["version"], v["version"]) for v in vs]
     secs = [v.get("predicted_seconds_total") or 0 for v in vs]
     strict = [v.get("events_strict_iou30") or 0 for v in vs]
     fps = [v.get("temporal_fp") or 0 for v in vs]
@@ -69,11 +71,11 @@ def main() -> int:
     ax2.legend(frameon=False, fontsize=9, loc="upper left")
     ax2.tick_params(colors=INK)
 
-    fig.suptitle("Progreso medido: especificidad mejora, localización no",
+    fig.suptitle("Progreso medido: de señalar casi todo el video a localizar 3 de 5 eventos",
                  fontsize=15, fontweight="bold", color=INK, y=0.985)
     fig.text(0.5, 0.015,
-             "v4 reduce el metraje marcado de 630 s a 106 s y elimina la falsa alarma del video_005, "
-             "pero ninguna versión delimita más de 1 evento de 5.",
+             "v5 (fusión) marca 33 s en vez de 630 s, no produce falsas alarmas y delimita 3 eventos. "
+             "La versión sensible (v5s) llega a 4 pero con 1 falsa alarma.",
              ha="center", fontsize=9.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 0.93))
     out = FIG / "resumen.png"
