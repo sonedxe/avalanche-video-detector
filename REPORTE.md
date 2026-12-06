@@ -230,6 +230,19 @@ arquitectura; la fusión demostró que las dos señales disponibles se complemen
 *Figura 10. Progreso medido: el metraje marcado baja de 630 s a 33 s y los eventos bien
 delimitados suben de 1 a 3 (o 4 en el punto sensible).*
 
+![Línea de tiempo v5](docs/figs/progreso/v5_timeline.png)
+
+*Figura 11. Lo que reporta v5 frente a la verdad de campo. Acierta `video_001`, `video_003`
+y `video_004` con error medio de **2.8 s en el inicio y 4.2 s en el final**; se calla en
+`video_005`; no detecta `video_002` ni `video_006`.*
+
+**Aclaración sobre las curvas de score.** El score crudo del modelo puede quedarse alto
+después del evento (caso `video_006`: sube al inicio, decae al final y no vuelve bajo el
+umbral). Por eso v5 **no decide con el nivel absoluto**, sino con la prominencia respecto a
+la línea base del propio video, más una puerta de apariencia. La consecuencia práctica es
+que la salida del sistema sí se apaga, aunque la curva cruda no lo haga. La Figura 11 es la
+que debe leerse como "cuándo empieza y cuándo termina".
+
 ---
 
 ## 7. Siguiente paso, alineado a los objetivos
