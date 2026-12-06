@@ -92,16 +92,38 @@ Ideas aportadas por el tesista. Se registran con su estado real.
 - **Pendiente de evaluar**: si el preprocesamiento mejora o borra señal de polvo fino
   (riesgo real: un blur agresivo elimina la textura que distingue nieve en suspensión).
 
-### 6.2 Estabilización (implementada)
-Problema concreto: si la cámara tiembla o hay viento, **todo el cuadro se mueve** y
-cualquier detector de movimiento gritaría "avalancha". En webcam fija es menor, pero los
-clips de VIDI son de YouTube con cámara en mano, así que es obligatorio antes de usar
-flujo óptico.
+### 6.2 Estabilización (implementada) — y resultado medido del movimiento
 
-Implementación sin dependencias nuevas (`preprocess.py`): correlación de fase con FFT
-para estimar desplazamiento global entre fotogramas, compensación por `roll` y recorte
-común. Tests sintéticos verifican que recupera un desplazamiento conocido y que alinea
-la secuencia.
+Problema concreto: si la cámara tiembla o hay viento, **todo el cuadro se mueve** y
+cualquier detector de movimiento gritaría "avalancha".
+
+Implementación sin dependencias nuevas (`preprocess.py`): correlación de fase con FFT,
+compensación por `roll` y recorte común. Tests sintéticos verifican que recupera un
+desplazamiento conocido.
+
+**Resultado experimental (06/12/2026), importante y negativo:** se midió energía de
+movimiento a 4 FPS sobre los 6 videos (estabilizada, ponderada por píxeles claros, con
+ganancia fotométrica). El resultado fue **no discriminativo**:
+
+| Video | Movimiento medio dentro del evento | Fuera del evento |
+|---|---|---|
+| video_001 | 0.0011 | 0.0015 |
+| video_002 | 0.0026 | 0.0030 |
+| video_005 (sin evento) | — | 0.0028 (máximo del conjunto) |
+
+Es decir: **el movimiento medido dentro del evento es igual o menor que fuera**. Los picos
+de cambio reales ocurrieron en fundidos de entrada y en el borde final del video, no en la
+avalancha. La razón es la resolución efectiva: a 640×360 y con compresión agresiva, una
+avalancha lejana ocupa pocos píxeles y su cambio no supera el ruido de codificación.
+
+Consecuencia para la tesis: el movimiento **no se puede extraer de píxeles a esta
+resolución**. Si se quiere esa señal haría falta (a) ROI por cámara y (b) clips a mayor
+resolución o con menos compresión. Queda registrado como limitación medida, no como
+suposición.
+
+### 6.2b Movimiento a nivel de features (alternativa viable)
+La cabeza temporal sobre embeddings (GRU) sí puede captar cambio de apariencia entre
+fotogramas sin depender de diferencias de píxel. Es la vía que se mantiene.
 
 ### 6.3 Identificación de zonas (CAM / Grad-CAM)
 - Propósito: mostrar **dónde** mira el modelo, no solo cuánto puntúa.

@@ -117,17 +117,23 @@ gris = SigLIP zero-shot, azul = modelo supervisado, línea roja = umbral 0.6.*
 
 ### Resultados
 
-| Métrica | SigLIP zero-shot | A1 congelado | A2 fine-tuning | **v4 multi-clase** | Regla trivial |
+| Métrica | v1 zero-shot | v2 congelado | v3 fine-tuning | v4 multi-clase | Regla trivial |
 |---|---|---|---|---|---|
-| Recall de video | 0.40 | 1.00 | 0.60 | 0.80 | 1.00 |
-| Precisión de video | 1.00 | 0.83 | 0.75 | **1.00** | 0.83 |
-| F1 de video | 0.57 | 0.91 | 0.67 | **0.89** | 0.91 |
-| Eventos localizados | 1 de 5 | 4 de 5 | 3 de 5 | 3 de 5 | 5 de 5 |
-| IoU medio | 0.49 | 0.30 | 0.29 | **0.37** | ≈0.3 |
-| Error medio en el inicio | 5.9 s | 9.0 s | 5.4 s | 12.3 s | — |
-| Error medio en el final | 5.7 s | 31.0 s | 39.7 s | **11.7 s** | — |
-| Falsos positivos temporales | 0 | 2 | 1 | 1 | — |
+| Eventos localizados con IoU ≥ 0.3 | 1/5 | 1/5 | 1/5 | 1/5 | 0/5 |
+| Segundos marcados como avalancha (de 660 s) | 38.6 | **629.6** | 567.0 | **105.6** | 660 |
+| Falsos positivos temporales | 0 | 2 | 1 | 1 | 1 |
 | ¿Falsa alarma en video_005? | no | **sí** | **sí** | **no** | sí |
+
+**La lectura que importa** (y corrige la impresión que daban las tablas anteriores):
+
+- **Ninguna versión localiza bien.** Con criterio estricto (IoU ≥ 0.3), todas aciertan
+  **1 de 5** eventos. El "recall de eventos 4/5" de versiones anteriores contaba cualquier
+  solape, aunque el segmento cubriera el video entero; no era un logro real.
+- **La mejora real de v4 es de especificidad:** marca **105 s** de 660, frente a **630 s**
+  de v2. Es decir, pasó de señalar casi todo el metraje a señalar una sexta parte.
+- **Lo que falta sigue siendo lo mismo:** representación de la clase positiva en el dominio
+  real. Por eso el siguiente experimento es entrenar con nuestros propios videos, dejando
+  uno fuera para evaluar (leave-one-video-out).
 
 **v4 es la primera versión que cumple el criterio visual:** en `video_005` la curva se queda
 por debajo del umbral (máximo 0.53) y no genera alarma. Además mejora el error de fin de

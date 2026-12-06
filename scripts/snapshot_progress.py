@@ -93,6 +93,8 @@ def update_registry(version: str, label: str, summary: dict, note: str) -> None:
         "video_f1": summary.get("video_f1"), "video_recall": summary.get("video_recall"),
         "video_precision": summary.get("video_precision"),
         "event_recall": summary.get("event_recall"),
+        "events_strict_iou30": summary.get("events_strict_iou30"),
+        "predicted_seconds_total": summary.get("predicted_seconds_total"),
         "event_iou_mean": summary.get("event_iou_mean"),
         "start_err_mae_s": summary.get("start_err_mae_s"),
         "end_err_mae_s": summary.get("end_err_mae_s"),
@@ -106,13 +108,16 @@ def update_registry(version: str, label: str, summary: dict, note: str) -> None:
              "Cada versión conserva su figura y sus métricas. El criterio de éxito es",
              "**una curva baja en todo el video y un pico solo donde hay evento**, incluido",
              "silencio total en `video_005` (sin avalancha).", "",
-             "| Versión | Fecha | Qué cambió | F1 video | Recall eventos | IoU | FP temporales | Figura |",
+             "Dos métricas evitan autoengaño: **segundos marcados** (cuánto footage declara",
+             "avalancha; menos es mejor) y **eventos estrictos** (IoU ≥ 0.3, localización real, ",
+             "no solo solape).", "",
+             "| Versión | Fecha | Qué cambió | F1 video | Eventos (estricto) | Segundos marcados | FP temporales | Figura |",
              "|---|---|---|---|---|---|---|---|"]
     for v in reg["versions"]:
         lines.append(
             f"| **{v['version']}** | {v['date']} | {v['label']} | {v['video_f1']} | "
-            f"{v['event_recall']} | {v['event_iou_mean']} | {v['temporal_fp']} | "
-            f"[ver]({v['figure'].replace('docs/', '')}) |")
+            f"{v.get('events_strict_iou30')}/5 | {v.get('predicted_seconds_total')} s | "
+            f"{v['temporal_fp']} | [ver]({v['figure'].replace('docs/', '')}) |")
     lines += ["", "## Notas por versión", ""]
     for v in reg["versions"]:
         lines += [f"### {v['version']} — {v['label']}", "", f"- {v['note']}", "",

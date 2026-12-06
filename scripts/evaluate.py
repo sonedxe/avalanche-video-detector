@@ -44,8 +44,9 @@ def iou(a, b) -> float:
 def evaluate(results: dict[str, dict], gt: dict) -> dict:
     rows = []
     tp = fp = fn = tn = 0
-    ev_total = ev_hit = 0
+    ev_total = ev_hit = ev_strict = 0
     ious, start_err, end_err, temporal_fp = [], [], [], 0
+    pred_dur = 0.0
     for video, g in gt.items():
         r = results.get(video)
         if r is None:
@@ -63,6 +64,7 @@ def evaluate(results: dict[str, dict], gt: dict) -> dict:
         gt_ivs = [tuple(x) for x in g.get("intervals", [])]
         amb = [tuple(x) for x in g.get("ambiguous", [])]
         segs = [(s["start_seconds"], s["end_seconds"]) for s in r.get("segments", [])]
+        pred_dur += sum(e - s for s, e in segs)
         hit_here, iou_here, ds, de = False, 0.0, None, None
         for giv in gt_ivs:
             ev_total += 1
@@ -72,6 +74,8 @@ def evaluate(results: dict[str, dict], gt: dict) -> dict:
                 hit_here = True
                 best = max(matches, key=lambda x: x[1])
                 iou_here = max(iou_here, best[1])
+                if best[1] >= 0.3:
+                    ev_strict += 1
                 ious.append(best[1])
                 ds = abs(best[0][0] - giv[0])
                 de = abs(best[0][1] - giv[1])
@@ -105,7 +109,10 @@ def evaluate(results: dict[str, dict], gt: dict) -> dict:
         "video_accuracy": round((tp + tn) / n, 3) if n else 0.0,
         "video_f1": round(2 * prec * rec / (prec + rec), 3) if prec + rec else 0.0,
         "events_total": ev_total, "events_hit": ev_hit,
+        "events_strict_iou30": ev_strict,
         "event_recall": round(ev_hit / ev_total, 3) if ev_total else 0.0,
+        "event_recall_strict": round(ev_strict / ev_total, 3) if ev_total else 0.0,
+        "predicted_seconds_total": round(pred_dur, 1),
         "event_iou_mean": round(sum(ious) / len(ious), 3) if ious else None,
         "start_err_mae_s": round(sum(start_err) / len(start_err), 2) if start_err else None,
         "end_err_mae_s": round(sum(end_err) / len(end_err), 2) if end_err else None,
