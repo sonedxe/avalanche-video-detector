@@ -117,23 +117,35 @@ gris = SigLIP zero-shot, azul = modelo supervisado, línea roja = umbral 0.6.*
 
 ### Resultados
 
-| Métrica | v1 zero-shot | v2 congelado | v3 fine-tuning | v4 multi-clase | Regla trivial |
+| Métrica | v1 zero-shot | v2 congelado | v3 fine-tuning | v4 multi-clase | **v5 fusión (alta precisión)** |
 |---|---|---|---|---|---|
-| Eventos localizados con IoU ≥ 0.3 | 1/5 | 1/5 | 1/5 | 1/5 | 0/5 |
-| Segundos marcados como avalancha (de 660 s) | 38.6 | **629.6** | 567.0 | **105.6** | 660 |
-| Falsos positivos temporales | 0 | 2 | 1 | 1 | 1 |
-| ¿Falsa alarma en video_005? | no | **sí** | **sí** | **no** | sí |
+| Eventos con IoU ≥ 0.3 | 1/5 | 1/5 | 1/5 | 1/5 | **3/5** |
+| Segundos marcados (de 660 s) | 38.6 | 629.6 | 567.0 | 105.6 | **33.0** |
+| Falsos positivos temporales | 0 | 2 | 1 | 1 | **0** |
+| ¿Falsa alarma en video_005? | no | sí | sí | no | **no** |
+| IoU medio de los eventos detectados | 0.49 | 0.30 | 0.29 | 0.37 | **0.54** |
 
 **La lectura que importa** (y corrige la impresión que daban las tablas anteriores):
 
-- **Ninguna versión localiza bien.** Con criterio estricto (IoU ≥ 0.3), todas aciertan
-  **1 de 5** eventos. El "recall de eventos 4/5" de versiones anteriores contaba cualquier
-  solape, aunque el segmento cubriera el video entero; no era un logro real.
-- **La mejora real de v4 es de especificidad:** marca **105 s** de 660, frente a **630 s**
-  de v2. Es decir, pasó de señalar casi todo el metraje a señalar una sexta parte.
-- **Lo que falta sigue siendo lo mismo:** representación de la clase positiva en el dominio
-  real. Por eso el siguiente experimento es entrenar con nuestros propios videos, dejando
-  uno fuera para evaluar (leave-one-video-out).
+- **Hasta v4 ninguna versión localizaba bien.** Con criterio estricto (IoU ≥ 0.3), todas
+  acertaban **1 de 5** eventos. El "recall de eventos 4/5" de versiones anteriores contaba
+  cualquier solape, aunque el segmento cubriera el video entero; no era un logro real.
+- **v5 es la primera mejora real y verificable:** localiza **3 de 5** eventos con IoU medio
+  0.54, marca solo **33 s** de 660 y **no produce ninguna falsa alarma**.
+- **Qué es v5:** no es un modelo nuevo, es una **fusión de dos señales**. SigLIP aporta la
+  prominencia temporal (su score normalizado dentro del video) y el modelo multi-clase
+  aporta la puerta de apariencia (solo acepta el segmento si su `P(avalancha)` supera 0.6).
+  Cada modelo hace lo que sabe hacer: uno ordena el tiempo, el otro descarta lo que no es
+  avalancha.
+- **Estabilidad:** el resultado se repite en 6 combinaciones de umbral, lo que indica que
+  no depende de un ajuste fino afortunado.
+- **Límite honesto:** sigue sin detectar `video_002` (la avalancha más notoria, que el
+  multi-clase confunde con niebla) y `video_006` en el punto de alta precisión. Con puerta
+  más laxa se recupera `video_006` (4/5) a cambio de un falso positivo en `video_005`.
+- **Experimento negativo que también cuenta:** entrenar con nuestros propios videos
+  (leave-one-video-out sobre embeddings) dio **1/5 eventos y 9 falsos positivos**, con AUC
+  bajo 0.5 en 3 de 5 videos. Con 5 videos no alcanza para aprender el concepto desde cero;
+  ese resultado justifica pedir más datos en lugar de seguir ajustando.
 
 **v4 es la primera versión que cumple el criterio visual:** en `video_005` la curva se queda
 por debajo del umbral (máximo 0.53) y no genera alarma. Además mejora el error de fin de

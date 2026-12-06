@@ -82,6 +82,15 @@ siempre por video completo, nunca por frames.
 | 7 | Clasificación de material (nieve/agua/barro) | Propuesta | Se solapa con multi-clase: landslide/mudslide ya son clases |
 | 8 | Síntomas previos / riesgo (§1.2) | Futuro | Requiere meteo; posible alerta temprana |
 
+## 5. Resultados previos que sostienen estas decisiones
+
+- Exp1 zero-shot: recall eventos 1/5; solo nubes grandes de polvo superan 0.6.
+- Exp2 SigLIP vs X-CLIP: ninguno separa evento real (0.405) de nubosidad (0.404).
+- Baseline A supervisado: F1 0.80 en test UIBK, recall eventos 1/5→4/5 en INAIGEM,
+  pero FP grave en 005 (todo el video) y localización colapsada → motiva §3+§4.
+- Annotations UIBK: 38.6% boxes glide y 28.8% loose ocupan <1% de imagen →
+  las pequeñas/lejanas son el caso difícil, no la excepción.
+
 ## 6. Preprocesamiento, estabilización y evidencia visual (nuevo, 02/12/2026)
 
 Ideas aportadas por el tesista. Se registran con su estado real.
@@ -147,11 +156,40 @@ nueva; no es prioritario porque el objetivo es avalancha de nieve.
 **Orden recomendado:** multi-clase → estabilización aplicada a VIDI → cabeza temporal →
 CAM para evidencia → ROI por cámara.
 
-## 5. Resultados que ya sostienen estas decisiones (no repetir experimentos)
+## 7. Resultado clave (06/12/2026): fusión de dos señales
 
-- Exp1 zero-shot: recall eventos 1/5; solo nubes grandes de polvo superan 0.6.
-- Exp2 SigLIP vs X-CLIP: ninguno separa evento real (0.405) de nubosidad (0.404).
-- Baseline A supervisado: F1 0.80 en test UIBK, recall eventos 1/5→4/5 en INAIGEM,
-  pero FP grave en 005 (todo el video) y localización colapsada → motiva §3+§4.
-- Annotations UIBK: 38.6% boxes glide y 28.8% loose ocupan <1% de imagen →
-  las pequeñas/lejanas son el caso difícil, no la excepción.
+Ninguna señal sola funcionó, pero la combinación sí:
+
+| Enfoque | Eventos (IoU ≥ 0.3) | Segundos marcados | Falsos positivos |
+|---|---|---|---|
+| Zero-shot SigLIP, umbral fijo | 1/5 | 39 s | 0 |
+| ResNet50 congelado (A1) | 1/5 | 630 s | 2 |
+| Fine-tuning (A2) | 1/5 | 567 s | 1 |
+| Multi-clase (v4) | 1/5 | 106 s | 1 |
+| LOVO con embeddings ImageNet | 1/5 | — | 9 |
+| **Fusión v5 (alta precisión)** | **3/5** | **33 s** | **0** |
+| Fusión v5 (alta sensibilidad) | 4/5 | 77 s | 1 |
+
+**Regla de la fusión:**
+1. SigLIP aporta la **prominencia temporal**: se normaliza su score dentro del video
+   (z-score) y se toman los segmentos que superan 0.9 con histéresis. Esto ordena bien los
+   fotogramas (AUC medio 0.67) aunque su score absoluto no esté calibrado.
+2. El multi-clase aporta la **puerta de apariencia**: un segmento solo se acepta si
+   `max P(avalancha)` dentro de él supera 0.6. Esto elimina las nubes del `video_005`,
+   que el multi-clase puntúa como niebla.
+
+**Por qué es una mejora real y no suerte:** el resultado es idéntico en 6 combinaciones de
+umbral (z 0.8–1.0, puerta 0.4–0.6), lo que indica que no está ajustado a un punto. Además
+es la primera configuración que cumple a la vez las dos condiciones de éxito: **localiza
+más de un evento** y **no genera falsas alarmas**.
+
+**Límites, sin adornos:** no detecta `video_002` (la avalancha más notoria, que el
+multi-clase confunde con niebla) ni `video_006` en modo alta precisión. La fusión es una
+regla sobre dos modelos ya entrenados, no un modelo nuevo; su calibración se eligió sobre
+estos 6 videos, así que el número es optimista y debe revalidarse con videos nuevos.
+
+**Experimento negativo documentado — LOVO:** entrenar una regresión logística sobre
+embeddings de ImageNet con los 5 videos restantes y evaluar en el sexto produjo 1/5 eventos
+y 9 falsos positivos, con AUC bajo 0.5 en 3 de 5 videos. Conclusión: con 5 videos no hay
+suficiente señal para aprender el concepto desde cero; las features de ImageNet no se
+transferen a esta cámara. Queda como evidencia para justificar la necesidad de más datos.

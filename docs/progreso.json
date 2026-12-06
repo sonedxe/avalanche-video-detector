@@ -67,6 +67,40 @@
       "temporal_fp": 1,
       "note": "Primera mejora real de especificidad: marca 105 s en vez de 630, y calla en video_005. Coste: omite video_002.",
       "figure": "docs/figs/progreso/v4.png"
+    },
+    {
+      "version": "v5",
+      "label": "Fusion SigLIP + multi-clase (alta precision)",
+      "date": "2026-12-06",
+      "video_f1": 0.75,
+      "video_recall": 0.6,
+      "video_precision": 1.0,
+      "event_recall": 0.6,
+      "events_strict_iou30": 3,
+      "predicted_seconds_total": 33.0,
+      "event_iou_mean": 0.539,
+      "start_err_mae_s": 2.83,
+      "end_err_mae_s": 4.17,
+      "temporal_fp": 0,
+      "note": "PRIMERA mejora real: 3/5 eventos con IoU>=0.3, 0 falsos positivos, 33 s marcados (antes 630 s). Sigue sin detectar video_002 ni video_006; la fusion no es un modelo entrenado, es una regla sobre dos senales.",
+      "figure": "docs/figs/progreso/v5.png"
+    },
+    {
+      "version": "v5s",
+      "label": "Fusion (alta sensibilidad)",
+      "date": "2026-12-06",
+      "video_f1": 0.8,
+      "video_recall": 0.8,
+      "video_precision": 0.8,
+      "event_recall": 0.8,
+      "events_strict_iou30": 4,
+      "predicted_seconds_total": 77.0,
+      "event_iou_mean": 0.535,
+      "start_err_mae_s": 3.5,
+      "end_err_mae_s": 4.25,
+      "temporal_fp": 1,
+      "note": "Mismo sistema con puerta mas laxa: 4/5 eventos, pero 1 falso positivo (video_005, 142-165 s). El compromiso precision/recall es explicito y medido.",
+      "figure": "docs/figs/progreso/v5s.png"
     }
   ]
 }

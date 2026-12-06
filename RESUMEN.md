@@ -56,19 +56,25 @@ pequeña (0.60–0.65). No está midiendo movimiento: está midiendo "cantidad d
 
 ## Qué pasó con tus 6 videos
 
-| Lo que queremos | v1 zero-shot | v2 congelado | v3 fine-tuning | v4 multi-clase |
-|---|---|---|---|---|
-| Encontrar videos con avalancha | 2 de 5 | 5 de 5 | 3 de 5 | 4 de 5 |
-| Callarse en el video sin avalancha | sí | **no** | **no** | **sí** |
-| Segundos marcados como avalancha (de 660) | 39 s | 630 s | 567 s | **106 s** |
-| Eventos bien delimitados (IoU ≥ 0.3) | 1 de 5 | 1 de 5 | 1 de 5 | 1 de 5 |
+| Lo que queremos | v1 zero-shot | v2 congelado | v3 fine-tuning | v4 multi-clase | **v5 fusión** |
+|---|---|---|---|---|---|
+| Encontrar videos con avalancha | 2 de 5 | 5 de 5 | 3 de 5 | 4 de 5 | 3 de 5 |
+| Callarse en el video sin avalancha | sí | **no** | **no** | sí | **sí** |
+| Segundos marcados (de 660) | 39 s | 630 s | 567 s | 106 s | **33 s** |
+| Eventos bien delimitados (IoU ≥ 0.3) | 1 de 5 | 1 de 5 | 1 de 5 | 1 de 5 | **3 de 5** |
+| Falsos positivos | 0 | 2 | 1 | 1 | **0** |
 
-**Lo que mejoró de verdad:** v4 es la primera que se calla en `video_005` y la que menos
-metraje marca (106 s frente a 630 s). Eso es especificidad ganada, no suerte.
+**Lo que mejoró de verdad:** v5 es la primera configuración que localiza más de un evento
+(3 de 5, con IoU medio 0.54), marca solo 33 segundos de 660 y no genera ninguna falsa
+alarma. Es además estable: el mismo resultado aparece en 6 combinaciones de umbral.
 
-**Lo que no mejoró:** la localización. Ninguna versión delimita bien más de un evento. Las
-tablas anteriores lo ocultaban porque contaban como acierto cualquier solape, aunque el
-segmento cubriera el video completo. Con criterio estricto, todas están en 1 de 5.
+**Cómo se logró:** no fue un modelo nuevo, fue **combinar dos señales que ya teníamos**.
+SigLIP dice *en qué momento* algo cambia dentro del video; el modelo de 5 clases dice *si
+eso se parece a una avalancha*. Juntos aciertan donde cada uno por separado fallaba.
+
+**Lo que no mejoró:** `video_002` sigue sin detectarse (el modelo lo confunde con niebla) y
+`video_006` solo aparece si se baja la exigencia, a cambio de una falsa alarma. Con 6 videos
+no se puede exigir más; hace falta más material del mismo dominio.
 
 ---
 

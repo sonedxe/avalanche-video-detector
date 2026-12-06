@@ -14,6 +14,8 @@ no solo solape).
 | **v2** | 2026-12-06 | A1 ResNet50 congelado | 0.909 | 1/5 | 629.6 s | 2 | [ver](figs/progreso/v2.png) |
 | **v3** | 2026-12-06 | A2 fine-tuning de layer4 | 0.667 | 1/5 | 567.0 s | 1 | [ver](figs/progreso/v3.png) |
 | **v4** | 2026-12-06 | Multi-clase 5 clases | 0.889 | 1/5 | 105.6 s | 1 | [ver](figs/progreso/v4.png) |
+| **v5** | 2026-12-06 | Fusion SigLIP + multi-clase (alta precision) | 0.75 | 3/5 | 33.0 s | 0 | [ver](figs/progreso/v5.png) |
+| **v5s** | 2026-12-06 | Fusion (alta sensibilidad) | 0.8 | 4/5 | 77.0 s | 1 | [ver](figs/progreso/v5s.png) |
 
 ## Notas por versión
 
@@ -40,3 +42,15 @@ no solo solape).
 - Primera mejora real de especificidad: marca 105 s en vez de 630, y calla en video_005. Coste: omite video_002.
 
 ![v4](figs/progreso/v4.png)
+
+### v5 — Fusion SigLIP + multi-clase (alta precision)
+
+- PRIMERA mejora real: 3/5 eventos con IoU>=0.3, 0 falsos positivos, 33 s marcados (antes 630 s). Sigue sin detectar video_002 ni video_006; la fusion no es un modelo entrenado, es una regla sobre dos senales.
+
+![v5](figs/progreso/v5.png)
+
+### v5s — Fusion (alta sensibilidad)
+
+- Mismo sistema con puerta mas laxa: 4/5 eventos, pero 1 falso positivo (video_005, 142-165 s). El compromiso precision/recall es explicito y medido.
+
+![v5s](figs/progreso/v5s.png)

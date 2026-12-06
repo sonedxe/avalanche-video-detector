@@ -134,15 +134,27 @@ def main() -> int:
     ap.add_argument("--note", default="")
     ap.add_argument("--summary-json", default=None,
                     help="JSON plano con las métricas (si no viene de evaluate.py)")
+    ap.add_argument("--figure", default=None,
+                    help="Usar esta figura ya generada en vez de crearla")
+    ap.add_argument("--no-figure", action="store_true")
     args = ap.parse_args()
 
-    curves = load_curves(ROOT / args.curves)
+    curves = load_curves(ROOT / args.curves) if args.curves else {}
     if args.summary_json:
         summary = json.loads((ROOT / args.summary_json).read_text(encoding="utf-8"))
     else:
         data = json.loads((ROOT / args.metrics).read_text(encoding="utf-8"))
         summary = data.get("supervised", data).get("summary", data)
-    out = make_figure(args.version, args.label, curves, summary, args.note)
+    if args.figure:
+        out = ROOT / args.figure
+        PROG.mkdir(parents=True, exist_ok=True)
+        dest = PROG / f"{args.version}.png"
+        if out.resolve() != dest.resolve():
+            dest.write_bytes(out.read_bytes())
+    elif args.no_figure:
+        out = PROG / f"{args.version}.png"
+    else:
+        out = make_figure(args.version, args.label, curves, summary, args.note)
     update_registry(args.version, args.label, summary, args.note)
     print(f"OK {out} y docs/PROGRESO.md actualizado")
     return 0
