@@ -222,8 +222,14 @@ negativo difícil y con una única cámara.
 **Valoración:** el sistema ya **cumple el criterio de éxito definido** en el único video
 negativo y en 3 de 5 eventos, con un punto de operación de cero falsas alarmas. Eso no es
 un detector listo para producción: es un prototipo con una mejora medida, reproducible y
-estable. La distancia que queda es de **datos** (más eventos y más negativos), no de
-arquitectura; la fusión demostró que las dos señales disponibles se complementan.
+estable.
+
+Se probaron además cinco enfoques alternativos (movimiento por píxeles, ROI por color,
+detección por onset, multicultivo y un detector local entrenado con las cajas de expertos
+de UIBK). Todos fueron medidos y descartados por evidencia; el detalle está en
+`docs/EXPERIMENTOS.md`. El más revelador: el detector local logra F1 0.88 en su dominio y
+**no transfiere** a la webcam andina (AUC 0.11–0.13 en dos videos). La distancia que queda
+es de **datos y resolución**, no de arquitectura.
 
 ![Progreso](docs/figs/progreso/resumen.png)
 
