@@ -71,7 +71,7 @@ def main() -> int:
                 x = torch.stack([preprocess_image(im, 224, train=False)
                                  for im in full[i : i + 24]]).to(device)
                 scores_full.extend(torch.softmax(model(x), dim=1)[:, idx].cpu().tolist())
-            # recortes -> max por fotograma
+            # recortes -> matriz (n_crops, n_frames)
             arr = np.zeros((len(CROPS), len(full)), dtype=np.float32)
             for j in range(len(CROPS)):
                 for i in range(0, len(full), 24):
@@ -79,6 +79,7 @@ def main() -> int:
                                      for im in crops[j][i : i + 24]]).to(device)
                     arr[j, i : i + 24] = torch.softmax(model(x), dim=1)[:, idx].cpu().numpy()
         scores_max = arr.max(axis=0).tolist()
+        np.save(out_dir / f"{Path(video).stem}_crops.npy", arr)
 
         # AUC dentro/fuera
         ivs = [tuple(x) for x in gt[video].get("intervals", [])]

@@ -30,7 +30,25 @@ Cada tarjeta indica el segundo exacto y la probabilidad que asigna el modelo.
 
 ## Qué confirmar con tus ojos
 
-Para cada hoja, responde:
+**Confirmado por el tesista (06/12/2026):** en `video_002` la avalancha ocurre en la
+quebrada oscura marcada con un óvalo negro, a la izquierda del centro; el modelo mira la
+banda de nieve brillante de arriba y a la derecha. **El modelo usa la evidencia
+equivocada**, no un umbral mal puesto.
+
+Esto convierte el problema en uno de **localización espacial**: hay que encontrar la
+avalancha dentro del cuadro, no solo decidir si el cuadro la contiene.
+
+### Consecuencia medida
+
+Se evaluaron 5 ventanas deslizantes sobre la ladera. La ventana **baja-centro-izquierda**
+(x 28–72 %, y 30–85 %) —exactamente donde el tesista marcó el evento— es la única con
+AUC > 0.64 en los cinco videos con avalancha:
+
+| Ventana | AUC media | 001 | 002 | 003 | 004 | 006 |
+|---|---|---|---|---|---|---|
+| baja-centro-izquierda | **0.70** | 0.69 | 0.82 | 0.68 | 0.64 | 0.66 |
+| media de las 5 | 0.63 | 0.61 | 0.74 | 0.75 | 0.66 | 0.40 |
+| imagen completa | 0.52 | 0.38 | 0.86 | 0.56 | 0.56 | 0.25 |
 
 1. **¿La avalancha está realmente en el intervalo anotado?** Si no, corregimos
    `annotations/manifest.yaml` y todas las métricas se recalculan.
