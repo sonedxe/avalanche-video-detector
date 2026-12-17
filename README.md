@@ -3,6 +3,10 @@
 Detector de avalanchas en videos: **SigLIP frame-level + localización temporal coarse-to-fine**.
 Prototipo de inferencia, sin entrenamiento. La salida es un JSON por video + CSV consolidado.
 
+> **Dataset derivado v1.0 (release):** <https://github.com/sonedxe/avalanche-video-detector/releases/tag/dataset-v1.0>
+> · contenido, licencias y límites en [`docs/DATASET_CARD.md`](docs/DATASET_CARD.md).
+> Se publica sin los videos INAIGEM ni descargas crudas de terceros.
+
 > El `score` es una **heurística relativa no calibrada**, no una probabilidad.
 > Los umbrales `enter=0.6 / exit=0.4` son **provisionales**, no calibrados para avalanchas.
 > Que SigLIP puntúe bien fotogramas individuales **no demuestra** que detecte eventos completos:
