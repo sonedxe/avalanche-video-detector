@@ -1,0 +1,24 @@
+{
+  "name": "documental-avalanchas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Videodocumental generado con IA (DeepSeek) mediante animación programática: Remotion + SVG + datos reales de la tesis.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Documental",
+    "render": "remotion render src/index.ts Documental out/documental_avalanchas.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=256k"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.5",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@remotion/cli": "4.0.550",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

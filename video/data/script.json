@@ -1,0 +1,74 @@
+{
+  "voice": "es-PE-AlexNeural",
+  "rate": "+12%",
+  "pitch": "-2Hz",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "creditsFrames": 210,
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "PRÓLOGO",
+      "title": "Cuando la montaña se mueve",
+      "leadIn": 1.8,
+      "tail": 1.4,
+      "minDuration": 10.0,
+      "text": "En los Andes, una avalancha puede enterrar un camino en segundos. Las cámaras de montaña lo graban todo. Pero alguien tiene que estar mirando. ¿Y si una inteligencia artificial pudiera vigilar la montaña por nosotros?"
+    },
+    {
+      "id": "tesis",
+      "chapter": "01 · LA PREGUNTA",
+      "title": "La pregunta de la tesis",
+      "leadIn": 0.8,
+      "tail": 1.0,
+      "minDuration": 9.0,
+      "text": "Esa es la pregunta de esta tesis: diseñar un modelo de aprendizaje profundo que detecte avalanchas en secuencias de vídeo mediante transfer learning, y evaluar si reduce las falsas alarmas. Sin asumir que la mejora exista: debía demostrarse con experimentos."
+    },
+    {
+      "id": "datos",
+      "chapter": "02 · LOS DATOS",
+      "title": "Lo que ve el modelo",
+      "leadIn": 0.8,
+      "tail": 1.0,
+      "minDuration": 10.0,
+      "text": "Partimos de cuatro mil noventa fotos etiquetadas por expertos de Innsbruck, en los Alpes austriacos. Sumamos seis videos de una webcam andina del INAIGEM: seiscientos sesenta segundos, cinco eventos anotados segundo a segundo. Y doscientos catorce negativos difíciles: niebla, nubes y ventisca. Como no había un dataset público con inicio y fin de cada avalancha, creamos nuestro propio protocolo."
+    },
+    {
+      "id": "modelo",
+      "chapter": "03 · EL MODELO",
+      "title": "Transfer learning y umbrales",
+      "leadIn": 0.8,
+      "tail": 1.0,
+      "minDuration": 10.0,
+      "text": "La arquitectura se fijó una sola vez: ResNet cincuenta preentrenada en ImageNet, con cuerpo congelado y cabeza entrenable. Tras doce épocas en GPU, alcanzó un F1 de cero coma ocho cero tres en fotos nunca vistas: acierta unas ocho de cada diez. El video se muestrea a un fotograma por segundo, se puntúa, y dos umbrales con histéresis marcan inicio y fin. La cabeza temporal está implementada, pero aún sin entrenar."
+    },
+    {
+      "id": "resultados",
+      "chapter": "04 · RESULTADOS",
+      "title": "La versión cinco",
+      "leadIn": 0.8,
+      "tail": 1.2,
+      "minDuration": 10.0,
+      "text": "El salto llegó con la versión cinco: la fusión de dos señales. SigLIP aporta la prominencia temporal; el modelo de cinco clases, la puerta de apariencia. Resultado: tres de cinco eventos bien delimitados, frente a uno de cinco antes. Solapamiento medio de cero coma cincuenta y cuatro, solo treinta y tres segundos marcados de seiscientos sesenta, y cero falsas alarmas."
+    },
+    {
+      "id": "limites",
+      "chapter": "05 · LÍMITES",
+      "title": "Por qué todavía falla",
+      "leadIn": 0.8,
+      "tail": 1.0,
+      "minDuration": 10.0,
+      "text": "Pero todavía no está listo para vigilar una montaña real. Aprendió en los Alpes, de día y con cielo despejado; se evalúa en una webcam andina, con nubes y otra luz. Y mira fotos sueltas, no movimiento: confunde una nube de nieve con niebla. Por eso falla el video cero cero dos, la avalancha más evidente, y tampoco detecta el cero cero seis."
+    },
+    {
+      "id": "cierre",
+      "chapter": "06 · EL SIGUIENTE PASO",
+      "title": "Todavía no es un vigilante",
+      "leadIn": 0.8,
+      "tail": 1.8,
+      "minDuration": 10.0,
+      "text": "El siguiente paso no es ajustar más umbrales: es conseguir más datos del lugar correcto. Veinte a treinta eventos con el INAIGEM, negativos difíciles, y entrenar la cabeza temporal. Hoy hay un prototipo que funciona de principio a fin, con una mejora medida y honesta. Todavía no es un vigilante. Pero ya sabe mirar."
+    }
+  ]
+}

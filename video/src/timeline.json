@@ -1,0 +1,4455 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 5372,
+  "totalSec": 179.067,
+  "scenes": [
+    {
+      "id": "hook",
+      "chapter": "PRÓLOGO",
+      "title": "Cuando la montaña se mueve",
+      "startFrame": 0,
+      "durationFrames": 548,
+      "startSec": 0.0,
+      "durationSec": 18.267,
+      "voStartSec": 1.8,
+      "voDurationSec": 15.048,
+      "leadIn": 1.8,
+      "text": "En los Andes, una avalancha puede enterrar un camino en segundos. Las cámaras de montaña lo graban todo. Pero alguien tiene que estar mirando. ¿Y si una inteligencia artificial pudiera vigilar la montaña por nosotros?",
+      "wordCount": 35,
+      "words": [
+        {
+          "text": "En",
+          "start": 1.899,
+          "end": 2.068
+        },
+        {
+          "text": "los",
+          "start": 2.081,
+          "end": 2.25
+        },
+        {
+          "text": "Andes,",
+          "start": 2.262,
+          "end": 2.626
+        },
+        {
+          "text": "una",
+          "start": 2.954,
+          "end": 3.1
+        },
+        {
+          "text": "avalancha",
+          "start": 3.112,
+          "end": 3.597
+        },
+        {
+          "text": "puede",
+          "start": 3.609,
+          "end": 3.852
+        },
+        {
+          "text": "enterrar",
+          "start": 3.864,
+          "end": 4.264
+        },
+        {
+          "text": "un",
+          "start": 4.276,
+          "end": 4.385
+        },
+        {
+          "text": "camino",
+          "start": 4.398,
+          "end": 4.774
+        },
+        {
+          "text": "en",
+          "start": 4.786,
+          "end": 4.859
+        },
+        {
+          "text": "segundos.",
+          "start": 4.871,
+          "end": 5.514
+        },
+        {
+          "text": "Las",
+          "start": 6.349,
+          "end": 6.58
+        },
+        {
+          "text": "cámaras",
+          "start": 6.592,
+          "end": 6.992
+        },
+        {
+          "text": "de",
+          "start": 7.004,
+          "end": 7.065
+        },
+        {
+          "text": "montaña",
+          "start": 7.077,
+          "end": 7.574
+        },
+        {
+          "text": "lo",
+          "start": 7.587,
+          "end": 7.708
+        },
+        {
+          "text": "graban",
+          "start": 7.72,
+          "end": 8.096
+        },
+        {
+          "text": "todo.",
+          "start": 8.108,
+          "end": 8.484
+        },
+        {
+          "text": "Pero",
+          "start": 9.321,
+          "end": 9.564
+        },
+        {
+          "text": "alguien",
+          "start": 9.576,
+          "end": 9.892
+        },
+        {
+          "text": "tiene",
+          "start": 9.904,
+          "end": 10.183
+        },
+        {
+          "text": "que",
+          "start": 10.195,
+          "end": 10.316
+        },
+        {
+          "text": "estar",
+          "start": 10.328,
+          "end": 10.632
+        },
+        {
+          "text": "mirando.",
+          "start": 10.644,
+          "end": 11.153
+        },
+        {
+          "text": "¿Y",
+          "start": 11.99,
+          "end": 12.111
+        },
+        {
+          "text": "si",
+          "start": 12.124,
+          "end": 12.281
+        },
+        {
+          "text": "una",
+          "start": 12.293,
+          "end": 12.451
+        },
+        {
+          "text": "inteligencia",
+          "start": 12.463,
+          "end": 13.118
+        },
+        {
+          "text": "artificial",
+          "start": 13.131,
+          "end": 13.725
+        },
+        {
+          "text": "pudiera",
+          "start": 13.737,
+          "end": 14.101
+        },
+        {
+          "text": "vigilar",
+          "start": 14.113,
+          "end": 14.562
+        },
+        {
+          "text": "la",
+          "start": 14.574,
+          "end": 14.659
+        },
+        {
+          "text": "montaña",
+          "start": 14.671,
+          "end": 15.156
+        },
+        {
+          "text": "por",
+          "start": 15.169,
+          "end": 15.351
+        },
+        {
+          "text": "nosotros?",
+          "start": 15.363,
+          "end": 15.994
+        }
+      ]
+    },
+    {
+      "id": "tesis",
+      "chapter": "01 · LA PREGUNTA",
+      "title": "La pregunta de la tesis",
+      "startFrame": 548,
+      "durationFrames": 538,
+      "startSec": 18.267,
+      "durationSec": 17.933,
+      "voStartSec": 19.067,
+      "voDurationSec": 16.128,
+      "leadIn": 0.8,
+      "text": "Esa es la pregunta de esta tesis: diseñar un modelo de aprendizaje profundo que detecte avalanchas en secuencias de vídeo mediante transfer learning, y evaluar si reduce las falsas alarmas. Sin asumir que la mejora exista: debía demostrarse con experimentos.",
+      "wordCount": 40,
+      "words": [
+        {
+          "text": "Esa",
+          "start": 19.166,
+          "end": 19.493
+        },
+        {
+          "text": "es",
+          "start": 19.505,
+          "end": 19.639
+        },
+        {
+          "text": "la",
+          "start": 19.651,
+          "end": 19.736
+        },
+        {
+          "text": "pregunta",
+          "start": 19.748,
+          "end": 20.172
+        },
+        {
+          "text": "de",
+          "start": 20.185,
+          "end": 20.318
+        },
+        {
+          "text": "esta",
+          "start": 20.33,
+          "end": 20.573
+        },
+        {
+          "text": "tesis:",
+          "start": 20.585,
+          "end": 21.022
+        },
+        {
+          "text": "diseñar",
+          "start": 21.301,
+          "end": 21.725
+        },
+        {
+          "text": "un",
+          "start": 21.737,
+          "end": 21.822
+        },
+        {
+          "text": "modelo",
+          "start": 21.834,
+          "end": 22.186
+        },
+        {
+          "text": "de",
+          "start": 22.198,
+          "end": 22.283
+        },
+        {
+          "text": "aprendizaje",
+          "start": 22.295,
+          "end": 22.95
+        },
+        {
+          "text": "profundo",
+          "start": 22.963,
+          "end": 23.411
+        },
+        {
+          "text": "que",
+          "start": 23.424,
+          "end": 23.533
+        },
+        {
+          "text": "detecte",
+          "start": 23.545,
+          "end": 23.933
+        },
+        {
+          "text": "avalanchas",
+          "start": 23.945,
+          "end": 24.491
+        },
+        {
+          "text": "en",
+          "start": 24.503,
+          "end": 24.612
+        },
+        {
+          "text": "secuencias",
+          "start": 24.625,
+          "end": 25.17
+        },
+        {
+          "text": "de",
+          "start": 25.183,
+          "end": 25.255
+        },
+        {
+          "text": "vídeo",
+          "start": 25.268,
+          "end": 25.619
+        },
+        {
+          "text": "mediante",
+          "start": 25.631,
+          "end": 26.056
+        },
+        {
+          "text": "transfer",
+          "start": 26.068,
+          "end": 26.517
+        },
+        {
+          "text": "learning,",
+          "start": 26.529,
+          "end": 26.905
+        },
+        {
+          "text": "y",
+          "start": 27.209,
+          "end": 27.281
+        },
+        {
+          "text": "evaluar",
+          "start": 27.293,
+          "end": 27.682
+        },
+        {
+          "text": "si",
+          "start": 27.694,
+          "end": 27.851
+        },
+        {
+          "text": "reduce",
+          "start": 27.864,
+          "end": 28.264
+        },
+        {
+          "text": "las",
+          "start": 28.276,
+          "end": 28.446
+        },
+        {
+          "text": "falsas",
+          "start": 28.458,
+          "end": 28.87
+        },
+        {
+          "text": "alarmas.",
+          "start": 28.883,
+          "end": 29.501
+        },
+        {
+          "text": "Sin",
+          "start": 30.337,
+          "end": 30.616
+        },
+        {
+          "text": "asumir",
+          "start": 30.628,
+          "end": 31.028
+        },
+        {
+          "text": "que",
+          "start": 31.04,
+          "end": 31.162
+        },
+        {
+          "text": "la",
+          "start": 31.174,
+          "end": 31.247
+        },
+        {
+          "text": "mejora",
+          "start": 31.259,
+          "end": 31.586
+        },
+        {
+          "text": "exista:",
+          "start": 31.599,
+          "end": 32.06
+        },
+        {
+          "text": "debía",
+          "start": 32.375,
+          "end": 32.654
+        },
+        {
+          "text": "demostrarse",
+          "start": 32.666,
+          "end": 33.297
+        },
+        {
+          "text": "con",
+          "start": 33.309,
+          "end": 33.455
+        },
+        {
+          "text": "experimentos.",
+          "start": 33.467,
+          "end": 34.352
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "chapter": "02 · LOS DATOS",
+      "title": "Lo que ve el modelo",
+      "startFrame": 1086,
+      "durationFrames": 838,
+      "startSec": 36.2,
+      "durationSec": 27.933,
+      "voStartSec": 37.0,
+      "voDurationSec": 26.112,
+      "leadIn": 0.8,
+      "text": "Partimos de cuatro mil noventa fotos etiquetadas por expertos de Innsbruck, en los Alpes austriacos. Sumamos seis videos de una webcam andina del INAIGEM: seiscientos sesenta segundos, cinco eventos anotados segundo a segundo. Y doscientos catorce negativos difíciles: niebla, nubes y ventisca. Como no había un dataset público con inicio y fin de cada avalancha, creamos nuestro propio protocolo.",
+      "wordCount": 59,
+      "words": [
+        {
+          "text": "Partimos",
+          "start": 37.099,
+          "end": 37.572
+        },
+        {
+          "text": "de",
+          "start": 37.584,
+          "end": 37.669
+        },
+        {
+          "text": "cuatro",
+          "start": 37.681,
+          "end": 37.984
+        },
+        {
+          "text": "mil",
+          "start": 37.996,
+          "end": 38.166
+        },
+        {
+          "text": "noventa",
+          "start": 38.178,
+          "end": 38.566
+        },
+        {
+          "text": "fotos",
+          "start": 38.579,
+          "end": 38.918
+        },
+        {
+          "text": "etiquetadas",
+          "start": 38.93,
+          "end": 39.585
+        },
+        {
+          "text": "por",
+          "start": 39.598,
+          "end": 39.743
+        },
+        {
+          "text": "expertos",
+          "start": 39.755,
+          "end": 40.289
+        },
+        {
+          "text": "de",
+          "start": 40.301,
+          "end": 40.386
+        },
+        {
+          "text": "Innsbruck,",
+          "start": 40.398,
+          "end": 40.896
+        },
+        {
+          "text": "en",
+          "start": 41.102,
+          "end": 41.247
+        },
+        {
+          "text": "los",
+          "start": 41.26,
+          "end": 41.441
+        },
+        {
+          "text": "Alpes",
+          "start": 41.454,
+          "end": 41.781
+        },
+        {
+          "text": "austriacos.",
+          "start": 41.793,
+          "end": 42.521
+        },
+        {
+          "text": "Sumamos",
+          "start": 43.357,
+          "end": 43.854
+        },
+        {
+          "text": "seis",
+          "start": 43.866,
+          "end": 44.121
+        },
+        {
+          "text": "videos",
+          "start": 44.133,
+          "end": 44.521
+        },
+        {
+          "text": "de",
+          "start": 44.534,
+          "end": 44.618
+        },
+        {
+          "text": "una",
+          "start": 44.631,
+          "end": 44.849
+        },
+        {
+          "text": "webcam",
+          "start": 44.861,
+          "end": 45.31
+        },
+        {
+          "text": "andina",
+          "start": 45.322,
+          "end": 45.698
+        },
+        {
+          "text": "del",
+          "start": 45.71,
+          "end": 45.892
+        },
+        {
+          "text": "INAIGEM:",
+          "start": 45.904,
+          "end": 46.377
+        },
+        {
+          "text": "seiscientos",
+          "start": 46.644,
+          "end": 47.287
+        },
+        {
+          "text": "sesenta",
+          "start": 47.299,
+          "end": 47.712
+        },
+        {
+          "text": "segundos,",
+          "start": 47.724,
+          "end": 48.246
+        },
+        {
+          "text": "cinco",
+          "start": 48.525,
+          "end": 48.864
+        },
+        {
+          "text": "eventos",
+          "start": 48.876,
+          "end": 49.301
+        },
+        {
+          "text": "anotados",
+          "start": 49.313,
+          "end": 49.786
+        },
+        {
+          "text": "segundo",
+          "start": 49.798,
+          "end": 50.15
+        },
+        {
+          "text": "a",
+          "start": 50.162,
+          "end": 50.187
+        },
+        {
+          "text": "segundo.",
+          "start": 50.199,
+          "end": 50.72
+        },
+        {
+          "text": "Y",
+          "start": 51.557,
+          "end": 51.679
+        },
+        {
+          "text": "doscientos",
+          "start": 51.691,
+          "end": 52.225
+        },
+        {
+          "text": "catorce",
+          "start": 52.237,
+          "end": 52.698
+        },
+        {
+          "text": "negativos",
+          "start": 52.71,
+          "end": 53.244
+        },
+        {
+          "text": "difíciles:",
+          "start": 53.256,
+          "end": 53.887
+        },
+        {
+          "text": "niebla,",
+          "start": 54.129,
+          "end": 54.554
+        },
+        {
+          "text": "nubes",
+          "start": 54.833,
+          "end": 55.16
+        },
+        {
+          "text": "y",
+          "start": 55.173,
+          "end": 55.209
+        },
+        {
+          "text": "ventisca.",
+          "start": 55.221,
+          "end": 55.84
+        },
+        {
+          "text": "Como",
+          "start": 56.677,
+          "end": 56.932
+        },
+        {
+          "text": "no",
+          "start": 56.944,
+          "end": 57.114
+        },
+        {
+          "text": "había",
+          "start": 57.126,
+          "end": 57.38
+        },
+        {
+          "text": "un",
+          "start": 57.393,
+          "end": 57.502
+        },
+        {
+          "text": "dataset",
+          "start": 57.514,
+          "end": 57.975
+        },
+        {
+          "text": "público",
+          "start": 57.987,
+          "end": 58.412
+        },
+        {
+          "text": "con",
+          "start": 58.424,
+          "end": 58.569
+        },
+        {
+          "text": "inicio",
+          "start": 58.581,
+          "end": 58.97
+        },
+        {
+          "text": "y",
+          "start": 58.982,
+          "end": 59.03
+        },
+        {
+          "text": "fin",
+          "start": 59.042,
+          "end": 59.249
+        },
+        {
+          "text": "de",
+          "start": 59.261,
+          "end": 59.37
+        },
+        {
+          "text": "cada",
+          "start": 59.382,
+          "end": 59.673
+        },
+        {
+          "text": "avalancha,",
+          "start": 59.685,
+          "end": 60.243
+        },
+        {
+          "text": "creamos",
+          "start": 60.522,
+          "end": 60.971
+        },
+        {
+          "text": "nuestro",
+          "start": 60.983,
+          "end": 61.287
+        },
+        {
+          "text": "propio",
+          "start": 61.299,
+          "end": 61.651
+        },
+        {
+          "text": "protocolo.",
+          "start": 61.663,
+          "end": 62.269
+        }
+      ]
+    },
+    {
+      "id": "modelo",
+      "chapter": "03 · EL MODELO",
+      "title": "Transfer learning y umbrales",
+      "startFrame": 1924,
+      "durationFrames": 914,
+      "startSec": 64.133,
+      "durationSec": 30.467,
+      "voStartSec": 64.933,
+      "voDurationSec": 28.656,
+      "leadIn": 0.8,
+      "text": "La arquitectura se fijó una sola vez: ResNet cincuenta preentrenada en ImageNet, con cuerpo congelado y cabeza entrenable. Tras doce épocas en GPU, alcanzó un F1 de cero coma ocho cero tres en fotos nunca vistas: acierta unas ocho de cada diez. El video se muestrea a un fotograma por segundo, se puntúa, y dos umbrales con histéresis marcan inicio y fin. La cabeza temporal está implementada, pero aún sin entrenar.",
+      "wordCount": 71,
+      "words": [
+        {
+          "text": "La",
+          "start": 65.032,
+          "end": 65.189
+        },
+        {
+          "text": "arquitectura",
+          "start": 65.201,
+          "end": 65.844
+        },
+        {
+          "text": "se",
+          "start": 65.856,
+          "end": 65.99
+        },
+        {
+          "text": "fijó",
+          "start": 66.002,
+          "end": 66.245
+        },
+        {
+          "text": "una",
+          "start": 66.257,
+          "end": 66.475
+        },
+        {
+          "text": "sola",
+          "start": 66.487,
+          "end": 66.778
+        },
+        {
+          "text": "vez:",
+          "start": 66.791,
+          "end": 67.094
+        },
+        {
+          "text": "ResNet",
+          "start": 67.361,
+          "end": 67.785
+        },
+        {
+          "text": "cincuenta",
+          "start": 67.797,
+          "end": 68.295
+        },
+        {
+          "text": "preentrenada",
+          "start": 68.307,
+          "end": 68.95
+        },
+        {
+          "text": "en",
+          "start": 68.962,
+          "end": 69.071
+        },
+        {
+          "text": "ImageNet,",
+          "start": 69.083,
+          "end": 69.678
+        },
+        {
+          "text": "con",
+          "start": 69.92,
+          "end": 70.102
+        },
+        {
+          "text": "cuerpo",
+          "start": 70.114,
+          "end": 70.442
+        },
+        {
+          "text": "congelado",
+          "start": 70.454,
+          "end": 71.036
+        },
+        {
+          "text": "y",
+          "start": 71.049,
+          "end": 71.121
+        },
+        {
+          "text": "cabeza",
+          "start": 71.134,
+          "end": 71.51
+        },
+        {
+          "text": "entrenable.",
+          "start": 71.522,
+          "end": 72.116
+        },
+        {
+          "text": "Tras",
+          "start": 72.952,
+          "end": 73.231
+        },
+        {
+          "text": "doce",
+          "start": 73.243,
+          "end": 73.558
+        },
+        {
+          "text": "épocas",
+          "start": 73.57,
+          "end": 73.995
+        },
+        {
+          "text": "en",
+          "start": 74.007,
+          "end": 74.116
+        },
+        {
+          "text": "GPU,",
+          "start": 74.128,
+          "end": 74.638
+        },
+        {
+          "text": "alcanzó",
+          "start": 74.953,
+          "end": 75.439
+        },
+        {
+          "text": "un",
+          "start": 75.451,
+          "end": 75.596
+        },
+        {
+          "text": "F1",
+          "start": 75.608,
+          "end": 76.045
+        },
+        {
+          "text": "de",
+          "start": 76.057,
+          "end": 76.154
+        },
+        {
+          "text": "cero",
+          "start": 76.166,
+          "end": 76.47
+        },
+        {
+          "text": "coma",
+          "start": 76.482,
+          "end": 76.773
+        },
+        {
+          "text": "ocho",
+          "start": 76.785,
+          "end": 77.064
+        },
+        {
+          "text": "cero",
+          "start": 77.076,
+          "end": 77.343
+        },
+        {
+          "text": "tres",
+          "start": 77.355,
+          "end": 77.634
+        },
+        {
+          "text": "en",
+          "start": 77.646,
+          "end": 77.792
+        },
+        {
+          "text": "fotos",
+          "start": 77.804,
+          "end": 78.192
+        },
+        {
+          "text": "nunca",
+          "start": 78.205,
+          "end": 78.484
+        },
+        {
+          "text": "vistas:",
+          "start": 78.496,
+          "end": 78.957
+        },
+        {
+          "text": "acierta",
+          "start": 79.199,
+          "end": 79.685
+        },
+        {
+          "text": "unas",
+          "start": 79.697,
+          "end": 80.0
+        },
+        {
+          "text": "ocho",
+          "start": 80.012,
+          "end": 80.255
+        },
+        {
+          "text": "de",
+          "start": 80.267,
+          "end": 80.376
+        },
+        {
+          "text": "cada",
+          "start": 80.388,
+          "end": 80.631
+        },
+        {
+          "text": "diez.",
+          "start": 80.643,
+          "end": 81.08
+        },
+        {
+          "text": "El",
+          "start": 81.917,
+          "end": 82.099
+        },
+        {
+          "text": "video",
+          "start": 82.111,
+          "end": 82.426
+        },
+        {
+          "text": "se",
+          "start": 82.438,
+          "end": 82.572
+        },
+        {
+          "text": "muestrea",
+          "start": 82.584,
+          "end": 83.081
+        },
+        {
+          "text": "a",
+          "start": 83.093,
+          "end": 83.166
+        },
+        {
+          "text": "un",
+          "start": 83.178,
+          "end": 83.312
+        },
+        {
+          "text": "fotograma",
+          "start": 83.324,
+          "end": 83.858
+        },
+        {
+          "text": "por",
+          "start": 83.87,
+          "end": 84.04
+        },
+        {
+          "text": "segundo,",
+          "start": 84.052,
+          "end": 84.501
+        },
+        {
+          "text": "se",
+          "start": 84.743,
+          "end": 84.889
+        },
+        {
+          "text": "puntúa,",
+          "start": 84.901,
+          "end": 85.398
+        },
+        {
+          "text": "y",
+          "start": 85.665,
+          "end": 85.75
+        },
+        {
+          "text": "dos",
+          "start": 85.762,
+          "end": 85.981
+        },
+        {
+          "text": "umbrales",
+          "start": 85.993,
+          "end": 86.466
+        },
+        {
+          "text": "con",
+          "start": 86.478,
+          "end": 86.624
+        },
+        {
+          "text": "histéresis",
+          "start": 86.636,
+          "end": 87.23
+        },
+        {
+          "text": "marcan",
+          "start": 87.242,
+          "end": 87.594
+        },
+        {
+          "text": "inicio",
+          "start": 87.606,
+          "end": 88.007
+        },
+        {
+          "text": "y",
+          "start": 88.019,
+          "end": 88.067
+        },
+        {
+          "text": "fin.",
+          "start": 88.079,
+          "end": 88.419
+        },
+        {
+          "text": "La",
+          "start": 89.268,
+          "end": 89.426
+        },
+        {
+          "text": "cabeza",
+          "start": 89.438,
+          "end": 89.814
+        },
+        {
+          "text": "temporal",
+          "start": 89.826,
+          "end": 90.299
+        },
+        {
+          "text": "está",
+          "start": 90.311,
+          "end": 90.518
+        },
+        {
+          "text": "implementada,",
+          "start": 90.53,
+          "end": 91.246
+        },
+        {
+          "text": "pero",
+          "start": 91.537,
+          "end": 91.743
+        },
+        {
+          "text": "aún",
+          "start": 91.755,
+          "end": 91.961
+        },
+        {
+          "text": "sin",
+          "start": 91.973,
+          "end": 92.155
+        },
+        {
+          "text": "entrenar.",
+          "start": 92.168,
+          "end": 92.738
+        }
+      ]
+    },
+    {
+      "id": "resultados",
+      "chapter": "04 · RESULTADOS",
+      "title": "La versión cinco",
+      "startFrame": 2838,
+      "durationFrames": 820,
+      "startSec": 94.6,
+      "durationSec": 27.333,
+      "voStartSec": 95.4,
+      "voDurationSec": 25.32,
+      "leadIn": 0.8,
+      "text": "El salto llegó con la versión cinco: la fusión de dos señales. SigLIP aporta la prominencia temporal; el modelo de cinco clases, la puerta de apariencia. Resultado: tres de cinco eventos bien delimitados, frente a uno de cinco antes. Solapamiento medio de cero coma cincuenta y cuatro, solo treinta y tres segundos marcados de seiscientos sesenta, y cero falsas alarmas.",
+      "wordCount": 60,
+      "words": [
+        {
+          "text": "El",
+          "start": 95.499,
+          "end": 95.68
+        },
+        {
+          "text": "salto",
+          "start": 95.693,
+          "end": 96.02
+        },
+        {
+          "text": "llegó",
+          "start": 96.032,
+          "end": 96.323
+        },
+        {
+          "text": "con",
+          "start": 96.336,
+          "end": 96.469
+        },
+        {
+          "text": "la",
+          "start": 96.481,
+          "end": 96.542
+        },
+        {
+          "text": "versión",
+          "start": 96.554,
+          "end": 96.942
+        },
+        {
+          "text": "cinco:",
+          "start": 96.954,
+          "end": 97.355
+        },
+        {
+          "text": "la",
+          "start": 97.646,
+          "end": 97.731
+        },
+        {
+          "text": "fusión",
+          "start": 97.743,
+          "end": 98.119
+        },
+        {
+          "text": "de",
+          "start": 98.131,
+          "end": 98.216
+        },
+        {
+          "text": "dos",
+          "start": 98.228,
+          "end": 98.422
+        },
+        {
+          "text": "señales.",
+          "start": 98.434,
+          "end": 99.065
+        },
+        {
+          "text": "SigLIP",
+          "start": 99.901,
+          "end": 100.774
+        },
+        {
+          "text": "aporta",
+          "start": 100.786,
+          "end": 101.199
+        },
+        {
+          "text": "la",
+          "start": 101.211,
+          "end": 101.32
+        },
+        {
+          "text": "prominencia",
+          "start": 101.332,
+          "end": 101.939
+        },
+        {
+          "text": "temporal;",
+          "start": 101.951,
+          "end": 102.46
+        },
+        {
+          "text": "el",
+          "start": 102.764,
+          "end": 102.873
+        },
+        {
+          "text": "modelo",
+          "start": 102.885,
+          "end": 103.249
+        },
+        {
+          "text": "de",
+          "start": 103.261,
+          "end": 103.358
+        },
+        {
+          "text": "cinco",
+          "start": 103.37,
+          "end": 103.722
+        },
+        {
+          "text": "clases,",
+          "start": 103.734,
+          "end": 104.219
+        },
+        {
+          "text": "la",
+          "start": 104.45,
+          "end": 104.559
+        },
+        {
+          "text": "puerta",
+          "start": 104.571,
+          "end": 104.899
+        },
+        {
+          "text": "de",
+          "start": 104.911,
+          "end": 105.008
+        },
+        {
+          "text": "apariencia.",
+          "start": 105.02,
+          "end": 105.699
+        },
+        {
+          "text": "Resultado:",
+          "start": 106.536,
+          "end": 107.204
+        },
+        {
+          "text": "tres",
+          "start": 107.495,
+          "end": 107.737
+        },
+        {
+          "text": "de",
+          "start": 107.75,
+          "end": 107.834
+        },
+        {
+          "text": "cinco",
+          "start": 107.847,
+          "end": 108.186
+        },
+        {
+          "text": "eventos",
+          "start": 108.198,
+          "end": 108.635
+        },
+        {
+          "text": "bien",
+          "start": 108.647,
+          "end": 108.841
+        },
+        {
+          "text": "delimitados,",
+          "start": 108.854,
+          "end": 109.545
+        },
+        {
+          "text": "frente",
+          "start": 109.8,
+          "end": 110.091
+        },
+        {
+          "text": "a",
+          "start": 110.103,
+          "end": 110.152
+        },
+        {
+          "text": "uno",
+          "start": 110.164,
+          "end": 110.406
+        },
+        {
+          "text": "de",
+          "start": 110.418,
+          "end": 110.515
+        },
+        {
+          "text": "cinco",
+          "start": 110.528,
+          "end": 110.94
+        },
+        {
+          "text": "antes.",
+          "start": 110.952,
+          "end": 111.45
+        },
+        {
+          "text": "Solapamiento",
+          "start": 112.287,
+          "end": 113.063
+        },
+        {
+          "text": "medio",
+          "start": 113.075,
+          "end": 113.342
+        },
+        {
+          "text": "de",
+          "start": 113.354,
+          "end": 113.451
+        },
+        {
+          "text": "cero",
+          "start": 113.463,
+          "end": 113.767
+        },
+        {
+          "text": "coma",
+          "start": 113.779,
+          "end": 114.021
+        },
+        {
+          "text": "cincuenta",
+          "start": 114.034,
+          "end": 114.47
+        },
+        {
+          "text": "y",
+          "start": 114.482,
+          "end": 114.519
+        },
+        {
+          "text": "cuatro,",
+          "start": 114.531,
+          "end": 114.919
+        },
+        {
+          "text": "solo",
+          "start": 115.21,
+          "end": 115.465
+        },
+        {
+          "text": "treinta",
+          "start": 115.477,
+          "end": 115.768
+        },
+        {
+          "text": "y",
+          "start": 115.78,
+          "end": 115.841
+        },
+        {
+          "text": "tres",
+          "start": 115.853,
+          "end": 116.084
+        },
+        {
+          "text": "segundos",
+          "start": 116.096,
+          "end": 116.545
+        },
+        {
+          "text": "marcados",
+          "start": 116.557,
+          "end": 117.03
+        },
+        {
+          "text": "de",
+          "start": 117.042,
+          "end": 117.115
+        },
+        {
+          "text": "seiscientos",
+          "start": 117.127,
+          "end": 117.673
+        },
+        {
+          "text": "sesenta,",
+          "start": 117.685,
+          "end": 118.182
+        },
+        {
+          "text": "y",
+          "start": 118.437,
+          "end": 118.51
+        },
+        {
+          "text": "cero",
+          "start": 118.522,
+          "end": 118.813
+        },
+        {
+          "text": "falsas",
+          "start": 118.825,
+          "end": 119.25
+        },
+        {
+          "text": "alarmas.",
+          "start": 119.262,
+          "end": 119.881
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "chapter": "05 · LÍMITES",
+      "title": "Por qué todavía falla",
+      "startFrame": 3658,
+      "durationFrames": 767,
+      "startSec": 121.933,
+      "durationSec": 25.567,
+      "voStartSec": 122.733,
+      "voDurationSec": 23.736,
+      "leadIn": 0.8,
+      "text": "Pero todavía no está listo para vigilar una montaña real. Aprendió en los Alpes, de día y con cielo despejado; se evalúa en una webcam andina, con nubes y otra luz. Y mira fotos sueltas, no movimiento: confunde una nube de nieve con niebla. Por eso falla el video cero cero dos, la avalancha más evidente, y tampoco detecta el cero cero seis.",
+      "wordCount": 63,
+      "words": [
+        {
+          "text": "Pero",
+          "start": 122.832,
+          "end": 123.038
+        },
+        {
+          "text": "todavía",
+          "start": 123.05,
+          "end": 123.499
+        },
+        {
+          "text": "no",
+          "start": 123.511,
+          "end": 123.62
+        },
+        {
+          "text": "está",
+          "start": 123.632,
+          "end": 123.838
+        },
+        {
+          "text": "listo",
+          "start": 123.851,
+          "end": 124.202
+        },
+        {
+          "text": "para",
+          "start": 124.215,
+          "end": 124.409
+        },
+        {
+          "text": "vigilar",
+          "start": 124.421,
+          "end": 124.845
+        },
+        {
+          "text": "una",
+          "start": 124.857,
+          "end": 125.003
+        },
+        {
+          "text": "montaña",
+          "start": 125.015,
+          "end": 125.5
+        },
+        {
+          "text": "real.",
+          "start": 125.513,
+          "end": 125.901
+        },
+        {
+          "text": "Aprendió",
+          "start": 126.736,
+          "end": 127.234
+        },
+        {
+          "text": "en",
+          "start": 127.246,
+          "end": 127.306
+        },
+        {
+          "text": "los",
+          "start": 127.319,
+          "end": 127.464
+        },
+        {
+          "text": "Alpes,",
+          "start": 127.476,
+          "end": 127.889
+        },
+        {
+          "text": "de",
+          "start": 128.156,
+          "end": 128.241
+        },
+        {
+          "text": "día",
+          "start": 128.253,
+          "end": 128.52
+        },
+        {
+          "text": "y",
+          "start": 128.532,
+          "end": 128.604
+        },
+        {
+          "text": "con",
+          "start": 128.617,
+          "end": 128.811
+        },
+        {
+          "text": "cielo",
+          "start": 128.823,
+          "end": 129.114
+        },
+        {
+          "text": "despejado;",
+          "start": 129.126,
+          "end": 129.745
+        },
+        {
+          "text": "se",
+          "start": 130.024,
+          "end": 130.157
+        },
+        {
+          "text": "evalúa",
+          "start": 130.169,
+          "end": 130.558
+        },
+        {
+          "text": "en",
+          "start": 130.57,
+          "end": 130.655
+        },
+        {
+          "text": "una",
+          "start": 130.667,
+          "end": 130.837
+        },
+        {
+          "text": "webcam",
+          "start": 130.849,
+          "end": 131.273
+        },
+        {
+          "text": "andina,",
+          "start": 131.286,
+          "end": 131.734
+        },
+        {
+          "text": "con",
+          "start": 131.953,
+          "end": 132.135
+        },
+        {
+          "text": "nubes",
+          "start": 132.147,
+          "end": 132.535
+        },
+        {
+          "text": "y",
+          "start": 132.547,
+          "end": 132.644
+        },
+        {
+          "text": "otra",
+          "start": 132.656,
+          "end": 132.887
+        },
+        {
+          "text": "luz.",
+          "start": 132.899,
+          "end": 133.311
+        },
+        {
+          "text": "Y",
+          "start": 134.148,
+          "end": 134.282
+        },
+        {
+          "text": "mira",
+          "start": 134.294,
+          "end": 134.585
+        },
+        {
+          "text": "fotos",
+          "start": 134.597,
+          "end": 134.913
+        },
+        {
+          "text": "sueltas,",
+          "start": 134.925,
+          "end": 135.422
+        },
+        {
+          "text": "no",
+          "start": 135.641,
+          "end": 135.81
+        },
+        {
+          "text": "movimiento:",
+          "start": 135.823,
+          "end": 136.441
+        },
+        {
+          "text": "confunde",
+          "start": 136.696,
+          "end": 137.206
+        },
+        {
+          "text": "una",
+          "start": 137.218,
+          "end": 137.412
+        },
+        {
+          "text": "nube",
+          "start": 137.424,
+          "end": 137.715
+        },
+        {
+          "text": "de",
+          "start": 137.727,
+          "end": 137.836
+        },
+        {
+          "text": "nieve",
+          "start": 137.849,
+          "end": 138.188
+        },
+        {
+          "text": "con",
+          "start": 138.2,
+          "end": 138.37
+        },
+        {
+          "text": "niebla.",
+          "start": 138.382,
+          "end": 138.807
+        },
+        {
+          "text": "Por",
+          "start": 139.644,
+          "end": 139.802
+        },
+        {
+          "text": "eso",
+          "start": 139.814,
+          "end": 140.02
+        },
+        {
+          "text": "falla",
+          "start": 140.032,
+          "end": 140.287
+        },
+        {
+          "text": "el",
+          "start": 140.299,
+          "end": 140.372
+        },
+        {
+          "text": "video",
+          "start": 140.384,
+          "end": 140.699
+        },
+        {
+          "text": "cero",
+          "start": 140.711,
+          "end": 140.966
+        },
+        {
+          "text": "cero",
+          "start": 140.978,
+          "end": 141.221
+        },
+        {
+          "text": "dos,",
+          "start": 141.233,
+          "end": 141.548
+        },
+        {
+          "text": "la",
+          "start": 141.791,
+          "end": 141.912
+        },
+        {
+          "text": "avalancha",
+          "start": 141.925,
+          "end": 142.41
+        },
+        {
+          "text": "más",
+          "start": 142.422,
+          "end": 142.652
+        },
+        {
+          "text": "evidente,",
+          "start": 142.665,
+          "end": 143.174
+        },
+        {
+          "text": "y",
+          "start": 143.441,
+          "end": 143.526
+        },
+        {
+          "text": "tampoco",
+          "start": 143.538,
+          "end": 143.999
+        },
+        {
+          "text": "detecta",
+          "start": 144.011,
+          "end": 144.436
+        },
+        {
+          "text": "el",
+          "start": 144.448,
+          "end": 144.545
+        },
+        {
+          "text": "cero",
+          "start": 144.557,
+          "end": 144.836
+        },
+        {
+          "text": "cero",
+          "start": 144.848,
+          "end": 145.127
+        },
+        {
+          "text": "seis.",
+          "start": 145.139,
+          "end": 145.612
+        }
+      ]
+    },
+    {
+      "id": "cierre",
+      "chapter": "06 · EL SIGUIENTE PASO",
+      "title": "Todavía no es un vigilante",
+      "startFrame": 4425,
+      "durationFrames": 737,
+      "startSec": 147.5,
+      "durationSec": 24.567,
+      "voStartSec": 148.3,
+      "voDurationSec": 21.936,
+      "leadIn": 0.8,
+      "text": "El siguiente paso no es ajustar más umbrales: es conseguir más datos del lugar correcto. Veinte a treinta eventos con el INAIGEM, negativos difíciles, y entrenar la cabeza temporal. Hoy hay un prototipo que funciona de principio a fin, con una mejora medida y honesta. Todavía no es un vigilante. Pero ya sabe mirar.",
+      "wordCount": 54,
+      "words": [
+        {
+          "text": "El",
+          "start": 148.399,
+          "end": 148.568
+        },
+        {
+          "text": "siguiente",
+          "start": 148.581,
+          "end": 149.042
+        },
+        {
+          "text": "paso",
+          "start": 149.054,
+          "end": 149.369
+        },
+        {
+          "text": "no",
+          "start": 149.381,
+          "end": 149.575
+        },
+        {
+          "text": "es",
+          "start": 149.587,
+          "end": 149.721
+        },
+        {
+          "text": "ajustar",
+          "start": 149.733,
+          "end": 150.182
+        },
+        {
+          "text": "más",
+          "start": 150.194,
+          "end": 150.437
+        },
+        {
+          "text": "umbrales:",
+          "start": 150.449,
+          "end": 150.982
+        },
+        {
+          "text": "es",
+          "start": 151.237,
+          "end": 151.395
+        },
+        {
+          "text": "conseguir",
+          "start": 151.407,
+          "end": 151.904
+        },
+        {
+          "text": "más",
+          "start": 151.917,
+          "end": 152.171
+        },
+        {
+          "text": "datos",
+          "start": 152.183,
+          "end": 152.499
+        },
+        {
+          "text": "del",
+          "start": 152.511,
+          "end": 152.608
+        },
+        {
+          "text": "lugar",
+          "start": 152.62,
+          "end": 152.923
+        },
+        {
+          "text": "correcto.",
+          "start": 152.936,
+          "end": 153.445
+        },
+        {
+          "text": "Veinte",
+          "start": 154.281,
+          "end": 154.62
+        },
+        {
+          "text": "a",
+          "start": 154.632,
+          "end": 154.669
+        },
+        {
+          "text": "treinta",
+          "start": 154.681,
+          "end": 155.009
+        },
+        {
+          "text": "eventos",
+          "start": 155.021,
+          "end": 155.433
+        },
+        {
+          "text": "con",
+          "start": 155.445,
+          "end": 155.615
+        },
+        {
+          "text": "el",
+          "start": 155.627,
+          "end": 155.736
+        },
+        {
+          "text": "INAIGEM,",
+          "start": 155.749,
+          "end": 156.222
+        },
+        {
+          "text": "negativos",
+          "start": 156.513,
+          "end": 157.071
+        },
+        {
+          "text": "difíciles,",
+          "start": 157.083,
+          "end": 157.75
+        },
+        {
+          "text": "y",
+          "start": 157.981,
+          "end": 158.066
+        },
+        {
+          "text": "entrenar",
+          "start": 158.078,
+          "end": 158.563
+        },
+        {
+          "text": "la",
+          "start": 158.575,
+          "end": 158.684
+        },
+        {
+          "text": "cabeza",
+          "start": 158.696,
+          "end": 159.109
+        },
+        {
+          "text": "temporal.",
+          "start": 159.121,
+          "end": 159.679
+        },
+        {
+          "text": "Hoy",
+          "start": 160.516,
+          "end": 160.734
+        },
+        {
+          "text": "hay",
+          "start": 160.747,
+          "end": 160.856
+        },
+        {
+          "text": "un",
+          "start": 160.868,
+          "end": 160.965
+        },
+        {
+          "text": "prototipo",
+          "start": 160.977,
+          "end": 161.547
+        },
+        {
+          "text": "que",
+          "start": 161.559,
+          "end": 161.669
+        },
+        {
+          "text": "funciona",
+          "start": 161.681,
+          "end": 162.117
+        },
+        {
+          "text": "de",
+          "start": 162.13,
+          "end": 162.251
+        },
+        {
+          "text": "principio",
+          "start": 162.263,
+          "end": 162.748
+        },
+        {
+          "text": "a",
+          "start": 162.76,
+          "end": 162.797
+        },
+        {
+          "text": "fin,",
+          "start": 162.809,
+          "end": 163.1
+        },
+        {
+          "text": "con",
+          "start": 163.331,
+          "end": 163.5
+        },
+        {
+          "text": "una",
+          "start": 163.513,
+          "end": 163.67
+        },
+        {
+          "text": "mejora",
+          "start": 163.682,
+          "end": 164.034
+        },
+        {
+          "text": "medida",
+          "start": 164.046,
+          "end": 164.434
+        },
+        {
+          "text": "y",
+          "start": 164.447,
+          "end": 164.544
+        },
+        {
+          "text": "honesta.",
+          "start": 164.556,
+          "end": 165.041
+        },
+        {
+          "text": "Todavía",
+          "start": 165.878,
+          "end": 166.327
+        },
+        {
+          "text": "no",
+          "start": 166.339,
+          "end": 166.521
+        },
+        {
+          "text": "es",
+          "start": 166.533,
+          "end": 166.667
+        },
+        {
+          "text": "un",
+          "start": 166.679,
+          "end": 166.764
+        },
+        {
+          "text": "vigilante.",
+          "start": 166.776,
+          "end": 167.419
+        },
+        {
+          "text": "Pero",
+          "start": 168.256,
+          "end": 168.474
+        },
+        {
+          "text": "ya",
+          "start": 168.486,
+          "end": 168.644
+        },
+        {
+          "text": "sabe",
+          "start": 168.656,
+          "end": 168.923
+        },
+        {
+          "text": "mirar.",
+          "start": 168.935,
+          "end": 169.372
+        }
+      ]
+    },
+    {
+      "id": "creditos",
+      "chapter": "CRÉDITOS",
+      "title": "Créditos y fuentes",
+      "startFrame": 5162,
+      "durationFrames": 210,
+      "startSec": 172.067,
+      "durationSec": 7.0,
+      "voStartSec": null,
+      "voDurationSec": 0,
+      "leadIn": 0,
+      "text": "",
+      "wordCount": 0,
+      "words": []
+    }
+  ],
+  "captions": [
+    {
+      "start": 1.839,
+      "end": 2.894,
+      "text": "En los Andes,",
+      "words": [
+        {
+          "text": "En",
+          "start": 1.899,
+          "end": 2.068
+        },
+        {
+          "text": "los",
+          "start": 2.081,
+          "end": 2.25
+        },
+        {
+          "text": "Andes,",
+          "start": 2.262,
+          "end": 2.626
+        }
+      ]
+    },
+    {
+      "start": 2.894,
+      "end": 4.811,
+      "text": "una avalancha puede enterrar un camino en",
+      "words": [
+        {
+          "text": "una",
+          "start": 2.954,
+          "end": 3.1
+        },
+        {
+          "text": "avalancha",
+          "start": 3.112,
+          "end": 3.597
+        },
+        {
+          "text": "puede",
+          "start": 3.609,
+          "end": 3.852
+        },
+        {
+          "text": "enterrar",
+          "start": 3.864,
+          "end": 4.264
+        },
+        {
+          "text": "un",
+          "start": 4.276,
+          "end": 4.385
+        },
+        {
+          "text": "camino",
+          "start": 4.398,
+          "end": 4.774
+        },
+        {
+          "text": "en",
+          "start": 4.786,
+          "end": 4.859
+        }
+      ]
+    },
+    {
+      "start": 4.811,
+      "end": 5.794,
+      "text": "segundos.",
+      "words": [
+        {
+          "text": "segundos.",
+          "start": 4.871,
+          "end": 5.514
+        }
+      ]
+    },
+    {
+      "start": 6.289,
+      "end": 8.764,
+      "text": "Las cámaras de montaña lo graban todo.",
+      "words": [
+        {
+          "text": "Las",
+          "start": 6.349,
+          "end": 6.58
+        },
+        {
+          "text": "cámaras",
+          "start": 6.592,
+          "end": 6.992
+        },
+        {
+          "text": "de",
+          "start": 7.004,
+          "end": 7.065
+        },
+        {
+          "text": "montaña",
+          "start": 7.077,
+          "end": 7.574
+        },
+        {
+          "text": "lo",
+          "start": 7.587,
+          "end": 7.708
+        },
+        {
+          "text": "graban",
+          "start": 7.72,
+          "end": 8.096
+        },
+        {
+          "text": "todo.",
+          "start": 8.108,
+          "end": 8.484
+        }
+      ]
+    },
+    {
+      "start": 9.261,
+      "end": 11.433,
+      "text": "Pero alguien tiene que estar mirando.",
+      "words": [
+        {
+          "text": "Pero",
+          "start": 9.321,
+          "end": 9.564
+        },
+        {
+          "text": "alguien",
+          "start": 9.576,
+          "end": 9.892
+        },
+        {
+          "text": "tiene",
+          "start": 9.904,
+          "end": 10.183
+        },
+        {
+          "text": "que",
+          "start": 10.195,
+          "end": 10.316
+        },
+        {
+          "text": "estar",
+          "start": 10.328,
+          "end": 10.632
+        },
+        {
+          "text": "mirando.",
+          "start": 10.644,
+          "end": 11.153
+        }
+      ]
+    },
+    {
+      "start": 11.93,
+      "end": 14.514,
+      "text": "¿Y si una inteligencia artificial pudiera vigilar",
+      "words": [
+        {
+          "text": "¿Y",
+          "start": 11.99,
+          "end": 12.111
+        },
+        {
+          "text": "si",
+          "start": 12.124,
+          "end": 12.281
+        },
+        {
+          "text": "una",
+          "start": 12.293,
+          "end": 12.451
+        },
+        {
+          "text": "inteligencia",
+          "start": 12.463,
+          "end": 13.118
+        },
+        {
+          "text": "artificial",
+          "start": 13.131,
+          "end": 13.725
+        },
+        {
+          "text": "pudiera",
+          "start": 13.737,
+          "end": 14.101
+        },
+        {
+          "text": "vigilar",
+          "start": 14.113,
+          "end": 14.562
+        }
+      ]
+    },
+    {
+      "start": 14.514,
+      "end": 16.274,
+      "text": "la montaña por nosotros?",
+      "words": [
+        {
+          "text": "la",
+          "start": 14.574,
+          "end": 14.659
+        },
+        {
+          "text": "montaña",
+          "start": 14.671,
+          "end": 15.156
+        },
+        {
+          "text": "por",
+          "start": 15.169,
+          "end": 15.351
+        },
+        {
+          "text": "nosotros?",
+          "start": 15.363,
+          "end": 15.994
+        }
+      ]
+    },
+    {
+      "start": 19.106,
+      "end": 21.241,
+      "text": "Esa es la pregunta de esta tesis:",
+      "words": [
+        {
+          "text": "Esa",
+          "start": 19.166,
+          "end": 19.493
+        },
+        {
+          "text": "es",
+          "start": 19.505,
+          "end": 19.639
+        },
+        {
+          "text": "la",
+          "start": 19.651,
+          "end": 19.736
+        },
+        {
+          "text": "pregunta",
+          "start": 19.748,
+          "end": 20.172
+        },
+        {
+          "text": "de",
+          "start": 20.185,
+          "end": 20.318
+        },
+        {
+          "text": "esta",
+          "start": 20.33,
+          "end": 20.573
+        },
+        {
+          "text": "tesis:",
+          "start": 20.585,
+          "end": 21.022
+        }
+      ]
+    },
+    {
+      "start": 21.241,
+      "end": 23.485,
+      "text": "diseñar un modelo de aprendizaje profundo que",
+      "words": [
+        {
+          "text": "diseñar",
+          "start": 21.301,
+          "end": 21.725
+        },
+        {
+          "text": "un",
+          "start": 21.737,
+          "end": 21.822
+        },
+        {
+          "text": "modelo",
+          "start": 21.834,
+          "end": 22.186
+        },
+        {
+          "text": "de",
+          "start": 22.198,
+          "end": 22.283
+        },
+        {
+          "text": "aprendizaje",
+          "start": 22.295,
+          "end": 22.95
+        },
+        {
+          "text": "profundo",
+          "start": 22.963,
+          "end": 23.411
+        },
+        {
+          "text": "que",
+          "start": 23.424,
+          "end": 23.533
+        }
+      ]
+    },
+    {
+      "start": 23.485,
+      "end": 26.008,
+      "text": "detecte avalanchas en secuencias de vídeo mediante",
+      "words": [
+        {
+          "text": "detecte",
+          "start": 23.545,
+          "end": 23.933
+        },
+        {
+          "text": "avalanchas",
+          "start": 23.945,
+          "end": 24.491
+        },
+        {
+          "text": "en",
+          "start": 24.503,
+          "end": 24.612
+        },
+        {
+          "text": "secuencias",
+          "start": 24.625,
+          "end": 25.17
+        },
+        {
+          "text": "de",
+          "start": 25.183,
+          "end": 25.255
+        },
+        {
+          "text": "vídeo",
+          "start": 25.268,
+          "end": 25.619
+        },
+        {
+          "text": "mediante",
+          "start": 25.631,
+          "end": 26.056
+        }
+      ]
+    },
+    {
+      "start": 26.008,
+      "end": 28.398,
+      "text": "transfer learning, y evaluar si reduce las",
+      "words": [
+        {
+          "text": "transfer",
+          "start": 26.068,
+          "end": 26.517
+        },
+        {
+          "text": "learning,",
+          "start": 26.529,
+          "end": 26.905
+        },
+        {
+          "text": "y",
+          "start": 27.209,
+          "end": 27.281
+        },
+        {
+          "text": "evaluar",
+          "start": 27.293,
+          "end": 27.682
+        },
+        {
+          "text": "si",
+          "start": 27.694,
+          "end": 27.851
+        },
+        {
+          "text": "reduce",
+          "start": 27.864,
+          "end": 28.264
+        },
+        {
+          "text": "las",
+          "start": 28.276,
+          "end": 28.446
+        }
+      ]
+    },
+    {
+      "start": 28.398,
+      "end": 29.781,
+      "text": "falsas alarmas.",
+      "words": [
+        {
+          "text": "falsas",
+          "start": 28.458,
+          "end": 28.87
+        },
+        {
+          "text": "alarmas.",
+          "start": 28.883,
+          "end": 29.501
+        }
+      ]
+    },
+    {
+      "start": 30.277,
+      "end": 32.315,
+      "text": "Sin asumir que la mejora exista:",
+      "words": [
+        {
+          "text": "Sin",
+          "start": 30.337,
+          "end": 30.616
+        },
+        {
+          "text": "asumir",
+          "start": 30.628,
+          "end": 31.028
+        },
+        {
+          "text": "que",
+          "start": 31.04,
+          "end": 31.162
+        },
+        {
+          "text": "la",
+          "start": 31.174,
+          "end": 31.247
+        },
+        {
+          "text": "mejora",
+          "start": 31.259,
+          "end": 31.586
+        },
+        {
+          "text": "exista:",
+          "start": 31.599,
+          "end": 32.06
+        }
+      ]
+    },
+    {
+      "start": 32.315,
+      "end": 34.632,
+      "text": "debía demostrarse con experimentos.",
+      "words": [
+        {
+          "text": "debía",
+          "start": 32.375,
+          "end": 32.654
+        },
+        {
+          "text": "demostrarse",
+          "start": 32.666,
+          "end": 33.297
+        },
+        {
+          "text": "con",
+          "start": 33.309,
+          "end": 33.455
+        },
+        {
+          "text": "experimentos.",
+          "start": 33.467,
+          "end": 34.352
+        }
+      ]
+    },
+    {
+      "start": 37.039,
+      "end": 39.538,
+      "text": "Partimos de cuatro mil noventa fotos etiquetadas",
+      "words": [
+        {
+          "text": "Partimos",
+          "start": 37.099,
+          "end": 37.572
+        },
+        {
+          "text": "de",
+          "start": 37.584,
+          "end": 37.669
+        },
+        {
+          "text": "cuatro",
+          "start": 37.681,
+          "end": 37.984
+        },
+        {
+          "text": "mil",
+          "start": 37.996,
+          "end": 38.166
+        },
+        {
+          "text": "noventa",
+          "start": 38.178,
+          "end": 38.566
+        },
+        {
+          "text": "fotos",
+          "start": 38.579,
+          "end": 38.918
+        },
+        {
+          "text": "etiquetadas",
+          "start": 38.93,
+          "end": 39.585
+        }
+      ]
+    },
+    {
+      "start": 39.538,
+      "end": 41.042,
+      "text": "por expertos de Innsbruck,",
+      "words": [
+        {
+          "text": "por",
+          "start": 39.598,
+          "end": 39.743
+        },
+        {
+          "text": "expertos",
+          "start": 39.755,
+          "end": 40.289
+        },
+        {
+          "text": "de",
+          "start": 40.301,
+          "end": 40.386
+        },
+        {
+          "text": "Innsbruck,",
+          "start": 40.398,
+          "end": 40.896
+        }
+      ]
+    },
+    {
+      "start": 41.042,
+      "end": 42.801,
+      "text": "en los Alpes austriacos.",
+      "words": [
+        {
+          "text": "en",
+          "start": 41.102,
+          "end": 41.247
+        },
+        {
+          "text": "los",
+          "start": 41.26,
+          "end": 41.441
+        },
+        {
+          "text": "Alpes",
+          "start": 41.454,
+          "end": 41.781
+        },
+        {
+          "text": "austriacos.",
+          "start": 41.793,
+          "end": 42.521
+        }
+      ]
+    },
+    {
+      "start": 43.297,
+      "end": 45.65,
+      "text": "Sumamos seis videos de una webcam andina",
+      "words": [
+        {
+          "text": "Sumamos",
+          "start": 43.357,
+          "end": 43.854
+        },
+        {
+          "text": "seis",
+          "start": 43.866,
+          "end": 44.121
+        },
+        {
+          "text": "videos",
+          "start": 44.133,
+          "end": 44.521
+        },
+        {
+          "text": "de",
+          "start": 44.534,
+          "end": 44.618
+        },
+        {
+          "text": "una",
+          "start": 44.631,
+          "end": 44.849
+        },
+        {
+          "text": "webcam",
+          "start": 44.861,
+          "end": 45.31
+        },
+        {
+          "text": "andina",
+          "start": 45.322,
+          "end": 45.698
+        }
+      ]
+    },
+    {
+      "start": 45.65,
+      "end": 48.465,
+      "text": "del INAIGEM: seiscientos sesenta segundos,",
+      "words": [
+        {
+          "text": "del",
+          "start": 45.71,
+          "end": 45.892
+        },
+        {
+          "text": "INAIGEM:",
+          "start": 45.904,
+          "end": 46.377
+        },
+        {
+          "text": "seiscientos",
+          "start": 46.644,
+          "end": 47.287
+        },
+        {
+          "text": "sesenta",
+          "start": 47.299,
+          "end": 47.712
+        },
+        {
+          "text": "segundos,",
+          "start": 47.724,
+          "end": 48.246
+        }
+      ]
+    },
+    {
+      "start": 48.465,
+      "end": 51.0,
+      "text": "cinco eventos anotados segundo a segundo.",
+      "words": [
+        {
+          "text": "cinco",
+          "start": 48.525,
+          "end": 48.864
+        },
+        {
+          "text": "eventos",
+          "start": 48.876,
+          "end": 49.301
+        },
+        {
+          "text": "anotados",
+          "start": 49.313,
+          "end": 49.786
+        },
+        {
+          "text": "segundo",
+          "start": 49.798,
+          "end": 50.15
+        },
+        {
+          "text": "a",
+          "start": 50.162,
+          "end": 50.187
+        },
+        {
+          "text": "segundo.",
+          "start": 50.199,
+          "end": 50.72
+        }
+      ]
+    },
+    {
+      "start": 51.497,
+      "end": 54.069,
+      "text": "Y doscientos catorce negativos difíciles:",
+      "words": [
+        {
+          "text": "Y",
+          "start": 51.557,
+          "end": 51.679
+        },
+        {
+          "text": "doscientos",
+          "start": 51.691,
+          "end": 52.225
+        },
+        {
+          "text": "catorce",
+          "start": 52.237,
+          "end": 52.698
+        },
+        {
+          "text": "negativos",
+          "start": 52.71,
+          "end": 53.244
+        },
+        {
+          "text": "difíciles:",
+          "start": 53.256,
+          "end": 53.887
+        }
+      ]
+    },
+    {
+      "start": 54.069,
+      "end": 56.12,
+      "text": "niebla, nubes y ventisca.",
+      "words": [
+        {
+          "text": "niebla,",
+          "start": 54.129,
+          "end": 54.554
+        },
+        {
+          "text": "nubes",
+          "start": 54.833,
+          "end": 55.16
+        },
+        {
+          "text": "y",
+          "start": 55.173,
+          "end": 55.209
+        },
+        {
+          "text": "ventisca.",
+          "start": 55.221,
+          "end": 55.84
+        }
+      ]
+    },
+    {
+      "start": 56.617,
+      "end": 58.521,
+      "text": "Como no había un dataset público con",
+      "words": [
+        {
+          "text": "Como",
+          "start": 56.677,
+          "end": 56.932
+        },
+        {
+          "text": "no",
+          "start": 56.944,
+          "end": 57.114
+        },
+        {
+          "text": "había",
+          "start": 57.126,
+          "end": 57.38
+        },
+        {
+          "text": "un",
+          "start": 57.393,
+          "end": 57.502
+        },
+        {
+          "text": "dataset",
+          "start": 57.514,
+          "end": 57.975
+        },
+        {
+          "text": "público",
+          "start": 57.987,
+          "end": 58.412
+        },
+        {
+          "text": "con",
+          "start": 58.424,
+          "end": 58.569
+        }
+      ]
+    },
+    {
+      "start": 58.521,
+      "end": 60.462,
+      "text": "inicio y fin de cada avalancha,",
+      "words": [
+        {
+          "text": "inicio",
+          "start": 58.581,
+          "end": 58.97
+        },
+        {
+          "text": "y",
+          "start": 58.982,
+          "end": 59.03
+        },
+        {
+          "text": "fin",
+          "start": 59.042,
+          "end": 59.249
+        },
+        {
+          "text": "de",
+          "start": 59.261,
+          "end": 59.37
+        },
+        {
+          "text": "cada",
+          "start": 59.382,
+          "end": 59.673
+        },
+        {
+          "text": "avalancha,",
+          "start": 59.685,
+          "end": 60.243
+        }
+      ]
+    },
+    {
+      "start": 60.462,
+      "end": 62.549,
+      "text": "creamos nuestro propio protocolo.",
+      "words": [
+        {
+          "text": "creamos",
+          "start": 60.522,
+          "end": 60.971
+        },
+        {
+          "text": "nuestro",
+          "start": 60.983,
+          "end": 61.287
+        },
+        {
+          "text": "propio",
+          "start": 61.299,
+          "end": 61.651
+        },
+        {
+          "text": "protocolo.",
+          "start": 61.663,
+          "end": 62.269
+        }
+      ]
+    },
+    {
+      "start": 64.972,
+      "end": 67.301,
+      "text": "La arquitectura se fijó una sola vez:",
+      "words": [
+        {
+          "text": "La",
+          "start": 65.032,
+          "end": 65.189
+        },
+        {
+          "text": "arquitectura",
+          "start": 65.201,
+          "end": 65.844
+        },
+        {
+          "text": "se",
+          "start": 65.856,
+          "end": 65.99
+        },
+        {
+          "text": "fijó",
+          "start": 66.002,
+          "end": 66.245
+        },
+        {
+          "text": "una",
+          "start": 66.257,
+          "end": 66.475
+        },
+        {
+          "text": "sola",
+          "start": 66.487,
+          "end": 66.778
+        },
+        {
+          "text": "vez:",
+          "start": 66.791,
+          "end": 67.094
+        }
+      ]
+    },
+    {
+      "start": 67.301,
+      "end": 69.86,
+      "text": "ResNet cincuenta preentrenada en ImageNet,",
+      "words": [
+        {
+          "text": "ResNet",
+          "start": 67.361,
+          "end": 67.785
+        },
+        {
+          "text": "cincuenta",
+          "start": 67.797,
+          "end": 68.295
+        },
+        {
+          "text": "preentrenada",
+          "start": 68.307,
+          "end": 68.95
+        },
+        {
+          "text": "en",
+          "start": 68.962,
+          "end": 69.071
+        },
+        {
+          "text": "ImageNet,",
+          "start": 69.083,
+          "end": 69.678
+        }
+      ]
+    },
+    {
+      "start": 69.86,
+      "end": 72.396,
+      "text": "con cuerpo congelado y cabeza entrenable.",
+      "words": [
+        {
+          "text": "con",
+          "start": 69.92,
+          "end": 70.102
+        },
+        {
+          "text": "cuerpo",
+          "start": 70.114,
+          "end": 70.442
+        },
+        {
+          "text": "congelado",
+          "start": 70.454,
+          "end": 71.036
+        },
+        {
+          "text": "y",
+          "start": 71.049,
+          "end": 71.121
+        },
+        {
+          "text": "cabeza",
+          "start": 71.134,
+          "end": 71.51
+        },
+        {
+          "text": "entrenable.",
+          "start": 71.522,
+          "end": 72.116
+        }
+      ]
+    },
+    {
+      "start": 72.892,
+      "end": 74.893,
+      "text": "Tras doce épocas en GPU,",
+      "words": [
+        {
+          "text": "Tras",
+          "start": 72.952,
+          "end": 73.231
+        },
+        {
+          "text": "doce",
+          "start": 73.243,
+          "end": 73.558
+        },
+        {
+          "text": "épocas",
+          "start": 73.57,
+          "end": 73.995
+        },
+        {
+          "text": "en",
+          "start": 74.007,
+          "end": 74.116
+        },
+        {
+          "text": "GPU,",
+          "start": 74.128,
+          "end": 74.638
+        }
+      ]
+    },
+    {
+      "start": 74.893,
+      "end": 77.016,
+      "text": "alcanzó un F1 de cero coma ocho",
+      "words": [
+        {
+          "text": "alcanzó",
+          "start": 74.953,
+          "end": 75.439
+        },
+        {
+          "text": "un",
+          "start": 75.451,
+          "end": 75.596
+        },
+        {
+          "text": "F1",
+          "start": 75.608,
+          "end": 76.045
+        },
+        {
+          "text": "de",
+          "start": 76.057,
+          "end": 76.154
+        },
+        {
+          "text": "cero",
+          "start": 76.166,
+          "end": 76.47
+        },
+        {
+          "text": "coma",
+          "start": 76.482,
+          "end": 76.773
+        },
+        {
+          "text": "ocho",
+          "start": 76.785,
+          "end": 77.064
+        }
+      ]
+    },
+    {
+      "start": 77.016,
+      "end": 79.139,
+      "text": "cero tres en fotos nunca vistas:",
+      "words": [
+        {
+          "text": "cero",
+          "start": 77.076,
+          "end": 77.343
+        },
+        {
+          "text": "tres",
+          "start": 77.355,
+          "end": 77.634
+        },
+        {
+          "text": "en",
+          "start": 77.646,
+          "end": 77.792
+        },
+        {
+          "text": "fotos",
+          "start": 77.804,
+          "end": 78.192
+        },
+        {
+          "text": "nunca",
+          "start": 78.205,
+          "end": 78.484
+        },
+        {
+          "text": "vistas:",
+          "start": 78.496,
+          "end": 78.957
+        }
+      ]
+    },
+    {
+      "start": 79.139,
+      "end": 81.36,
+      "text": "acierta unas ocho de cada diez.",
+      "words": [
+        {
+          "text": "acierta",
+          "start": 79.199,
+          "end": 79.685
+        },
+        {
+          "text": "unas",
+          "start": 79.697,
+          "end": 80.0
+        },
+        {
+          "text": "ocho",
+          "start": 80.012,
+          "end": 80.255
+        },
+        {
+          "text": "de",
+          "start": 80.267,
+          "end": 80.376
+        },
+        {
+          "text": "cada",
+          "start": 80.388,
+          "end": 80.631
+        },
+        {
+          "text": "diez.",
+          "start": 80.643,
+          "end": 81.08
+        }
+      ]
+    },
+    {
+      "start": 81.857,
+      "end": 83.81,
+      "text": "El video se muestrea a un fotograma",
+      "words": [
+        {
+          "text": "El",
+          "start": 81.917,
+          "end": 82.099
+        },
+        {
+          "text": "video",
+          "start": 82.111,
+          "end": 82.426
+        },
+        {
+          "text": "se",
+          "start": 82.438,
+          "end": 82.572
+        },
+        {
+          "text": "muestrea",
+          "start": 82.584,
+          "end": 83.081
+        },
+        {
+          "text": "a",
+          "start": 83.093,
+          "end": 83.166
+        },
+        {
+          "text": "un",
+          "start": 83.178,
+          "end": 83.312
+        },
+        {
+          "text": "fotograma",
+          "start": 83.324,
+          "end": 83.858
+        }
+      ]
+    },
+    {
+      "start": 83.81,
+      "end": 85.605,
+      "text": "por segundo, se puntúa,",
+      "words": [
+        {
+          "text": "por",
+          "start": 83.87,
+          "end": 84.04
+        },
+        {
+          "text": "segundo,",
+          "start": 84.052,
+          "end": 84.501
+        },
+        {
+          "text": "se",
+          "start": 84.743,
+          "end": 84.889
+        },
+        {
+          "text": "puntúa,",
+          "start": 84.901,
+          "end": 85.398
+        }
+      ]
+    },
+    {
+      "start": 85.605,
+      "end": 87.959,
+      "text": "y dos umbrales con histéresis marcan inicio",
+      "words": [
+        {
+          "text": "y",
+          "start": 85.665,
+          "end": 85.75
+        },
+        {
+          "text": "dos",
+          "start": 85.762,
+          "end": 85.981
+        },
+        {
+          "text": "umbrales",
+          "start": 85.993,
+          "end": 86.466
+        },
+        {
+          "text": "con",
+          "start": 86.478,
+          "end": 86.624
+        },
+        {
+          "text": "histéresis",
+          "start": 86.636,
+          "end": 87.23
+        },
+        {
+          "text": "marcan",
+          "start": 87.242,
+          "end": 87.594
+        },
+        {
+          "text": "inicio",
+          "start": 87.606,
+          "end": 88.007
+        }
+      ]
+    },
+    {
+      "start": 87.959,
+      "end": 88.699,
+      "text": "y fin.",
+      "words": [
+        {
+          "text": "y",
+          "start": 88.019,
+          "end": 88.067
+        },
+        {
+          "text": "fin.",
+          "start": 88.079,
+          "end": 88.419
+        }
+      ]
+    },
+    {
+      "start": 89.208,
+      "end": 91.477,
+      "text": "La cabeza temporal está implementada,",
+      "words": [
+        {
+          "text": "La",
+          "start": 89.268,
+          "end": 89.426
+        },
+        {
+          "text": "cabeza",
+          "start": 89.438,
+          "end": 89.814
+        },
+        {
+          "text": "temporal",
+          "start": 89.826,
+          "end": 90.299
+        },
+        {
+          "text": "está",
+          "start": 90.311,
+          "end": 90.518
+        },
+        {
+          "text": "implementada,",
+          "start": 90.53,
+          "end": 91.246
+        }
+      ]
+    },
+    {
+      "start": 91.477,
+      "end": 93.018,
+      "text": "pero aún sin entrenar.",
+      "words": [
+        {
+          "text": "pero",
+          "start": 91.537,
+          "end": 91.743
+        },
+        {
+          "text": "aún",
+          "start": 91.755,
+          "end": 91.961
+        },
+        {
+          "text": "sin",
+          "start": 91.973,
+          "end": 92.155
+        },
+        {
+          "text": "entrenar.",
+          "start": 92.168,
+          "end": 92.738
+        }
+      ]
+    },
+    {
+      "start": 95.439,
+      "end": 97.586,
+      "text": "El salto llegó con la versión cinco:",
+      "words": [
+        {
+          "text": "El",
+          "start": 95.499,
+          "end": 95.68
+        },
+        {
+          "text": "salto",
+          "start": 95.693,
+          "end": 96.02
+        },
+        {
+          "text": "llegó",
+          "start": 96.032,
+          "end": 96.323
+        },
+        {
+          "text": "con",
+          "start": 96.336,
+          "end": 96.469
+        },
+        {
+          "text": "la",
+          "start": 96.481,
+          "end": 96.542
+        },
+        {
+          "text": "versión",
+          "start": 96.554,
+          "end": 96.942
+        },
+        {
+          "text": "cinco:",
+          "start": 96.954,
+          "end": 97.355
+        }
+      ]
+    },
+    {
+      "start": 97.586,
+      "end": 99.345,
+      "text": "la fusión de dos señales.",
+      "words": [
+        {
+          "text": "la",
+          "start": 97.646,
+          "end": 97.731
+        },
+        {
+          "text": "fusión",
+          "start": 97.743,
+          "end": 98.119
+        },
+        {
+          "text": "de",
+          "start": 98.131,
+          "end": 98.216
+        },
+        {
+          "text": "dos",
+          "start": 98.228,
+          "end": 98.422
+        },
+        {
+          "text": "señales.",
+          "start": 98.434,
+          "end": 99.065
+        }
+      ]
+    },
+    {
+      "start": 99.841,
+      "end": 102.704,
+      "text": "SigLIP aporta la prominencia temporal;",
+      "words": [
+        {
+          "text": "SigLIP",
+          "start": 99.901,
+          "end": 100.774
+        },
+        {
+          "text": "aporta",
+          "start": 100.786,
+          "end": 101.199
+        },
+        {
+          "text": "la",
+          "start": 101.211,
+          "end": 101.32
+        },
+        {
+          "text": "prominencia",
+          "start": 101.332,
+          "end": 101.939
+        },
+        {
+          "text": "temporal;",
+          "start": 101.951,
+          "end": 102.46
+        }
+      ]
+    },
+    {
+      "start": 102.704,
+      "end": 104.39,
+      "text": "el modelo de cinco clases,",
+      "words": [
+        {
+          "text": "el",
+          "start": 102.764,
+          "end": 102.873
+        },
+        {
+          "text": "modelo",
+          "start": 102.885,
+          "end": 103.249
+        },
+        {
+          "text": "de",
+          "start": 103.261,
+          "end": 103.358
+        },
+        {
+          "text": "cinco",
+          "start": 103.37,
+          "end": 103.722
+        },
+        {
+          "text": "clases,",
+          "start": 103.734,
+          "end": 104.219
+        }
+      ]
+    },
+    {
+      "start": 104.39,
+      "end": 105.979,
+      "text": "la puerta de apariencia.",
+      "words": [
+        {
+          "text": "la",
+          "start": 104.45,
+          "end": 104.559
+        },
+        {
+          "text": "puerta",
+          "start": 104.571,
+          "end": 104.899
+        },
+        {
+          "text": "de",
+          "start": 104.911,
+          "end": 105.008
+        },
+        {
+          "text": "apariencia.",
+          "start": 105.02,
+          "end": 105.699
+        }
+      ]
+    },
+    {
+      "start": 106.476,
+      "end": 109.74,
+      "text": "Resultado: tres de cinco eventos bien delimitados,",
+      "words": [
+        {
+          "text": "Resultado:",
+          "start": 106.536,
+          "end": 107.204
+        },
+        {
+          "text": "tres",
+          "start": 107.495,
+          "end": 107.737
+        },
+        {
+          "text": "de",
+          "start": 107.75,
+          "end": 107.834
+        },
+        {
+          "text": "cinco",
+          "start": 107.847,
+          "end": 108.186
+        },
+        {
+          "text": "eventos",
+          "start": 108.198,
+          "end": 108.635
+        },
+        {
+          "text": "bien",
+          "start": 108.647,
+          "end": 108.841
+        },
+        {
+          "text": "delimitados,",
+          "start": 108.854,
+          "end": 109.545
+        }
+      ]
+    },
+    {
+      "start": 109.74,
+      "end": 111.73,
+      "text": "frente a uno de cinco antes.",
+      "words": [
+        {
+          "text": "frente",
+          "start": 109.8,
+          "end": 110.091
+        },
+        {
+          "text": "a",
+          "start": 110.103,
+          "end": 110.152
+        },
+        {
+          "text": "uno",
+          "start": 110.164,
+          "end": 110.406
+        },
+        {
+          "text": "de",
+          "start": 110.418,
+          "end": 110.515
+        },
+        {
+          "text": "cinco",
+          "start": 110.528,
+          "end": 110.94
+        },
+        {
+          "text": "antes.",
+          "start": 110.952,
+          "end": 111.45
+        }
+      ]
+    },
+    {
+      "start": 112.227,
+      "end": 114.471,
+      "text": "Solapamiento medio de cero coma cincuenta y",
+      "words": [
+        {
+          "text": "Solapamiento",
+          "start": 112.287,
+          "end": 113.063
+        },
+        {
+          "text": "medio",
+          "start": 113.075,
+          "end": 113.342
+        },
+        {
+          "text": "de",
+          "start": 113.354,
+          "end": 113.451
+        },
+        {
+          "text": "cero",
+          "start": 113.463,
+          "end": 113.767
+        },
+        {
+          "text": "coma",
+          "start": 113.779,
+          "end": 114.021
+        },
+        {
+          "text": "cincuenta",
+          "start": 114.034,
+          "end": 114.47
+        },
+        {
+          "text": "y",
+          "start": 114.482,
+          "end": 114.519
+        }
+      ]
+    },
+    {
+      "start": 114.471,
+      "end": 116.982,
+      "text": "cuatro, solo treinta y tres segundos marcados",
+      "words": [
+        {
+          "text": "cuatro,",
+          "start": 114.531,
+          "end": 114.919
+        },
+        {
+          "text": "solo",
+          "start": 115.21,
+          "end": 115.465
+        },
+        {
+          "text": "treinta",
+          "start": 115.477,
+          "end": 115.768
+        },
+        {
+          "text": "y",
+          "start": 115.78,
+          "end": 115.841
+        },
+        {
+          "text": "tres",
+          "start": 115.853,
+          "end": 116.084
+        },
+        {
+          "text": "segundos",
+          "start": 116.096,
+          "end": 116.545
+        },
+        {
+          "text": "marcados",
+          "start": 116.557,
+          "end": 117.03
+        }
+      ]
+    },
+    {
+      "start": 116.982,
+      "end": 118.377,
+      "text": "de seiscientos sesenta,",
+      "words": [
+        {
+          "text": "de",
+          "start": 117.042,
+          "end": 117.115
+        },
+        {
+          "text": "seiscientos",
+          "start": 117.127,
+          "end": 117.673
+        },
+        {
+          "text": "sesenta,",
+          "start": 117.685,
+          "end": 118.182
+        }
+      ]
+    },
+    {
+      "start": 118.377,
+      "end": 120.161,
+      "text": "y cero falsas alarmas.",
+      "words": [
+        {
+          "text": "y",
+          "start": 118.437,
+          "end": 118.51
+        },
+        {
+          "text": "cero",
+          "start": 118.522,
+          "end": 118.813
+        },
+        {
+          "text": "falsas",
+          "start": 118.825,
+          "end": 119.25
+        },
+        {
+          "text": "alarmas.",
+          "start": 119.262,
+          "end": 119.881
+        }
+      ]
+    },
+    {
+      "start": 122.772,
+      "end": 124.797,
+      "text": "Pero todavía no está listo para vigilar",
+      "words": [
+        {
+          "text": "Pero",
+          "start": 122.832,
+          "end": 123.038
+        },
+        {
+          "text": "todavía",
+          "start": 123.05,
+          "end": 123.499
+        },
+        {
+          "text": "no",
+          "start": 123.511,
+          "end": 123.62
+        },
+        {
+          "text": "está",
+          "start": 123.632,
+          "end": 123.838
+        },
+        {
+          "text": "listo",
+          "start": 123.851,
+          "end": 124.202
+        },
+        {
+          "text": "para",
+          "start": 124.215,
+          "end": 124.409
+        },
+        {
+          "text": "vigilar",
+          "start": 124.421,
+          "end": 124.845
+        }
+      ]
+    },
+    {
+      "start": 124.797,
+      "end": 126.181,
+      "text": "una montaña real.",
+      "words": [
+        {
+          "text": "una",
+          "start": 124.857,
+          "end": 125.003
+        },
+        {
+          "text": "montaña",
+          "start": 125.015,
+          "end": 125.5
+        },
+        {
+          "text": "real.",
+          "start": 125.513,
+          "end": 125.901
+        }
+      ]
+    },
+    {
+      "start": 126.676,
+      "end": 128.096,
+      "text": "Aprendió en los Alpes,",
+      "words": [
+        {
+          "text": "Aprendió",
+          "start": 126.736,
+          "end": 127.234
+        },
+        {
+          "text": "en",
+          "start": 127.246,
+          "end": 127.306
+        },
+        {
+          "text": "los",
+          "start": 127.319,
+          "end": 127.464
+        },
+        {
+          "text": "Alpes,",
+          "start": 127.476,
+          "end": 127.889
+        }
+      ]
+    },
+    {
+      "start": 128.096,
+      "end": 129.964,
+      "text": "de día y con cielo despejado;",
+      "words": [
+        {
+          "text": "de",
+          "start": 128.156,
+          "end": 128.241
+        },
+        {
+          "text": "día",
+          "start": 128.253,
+          "end": 128.52
+        },
+        {
+          "text": "y",
+          "start": 128.532,
+          "end": 128.604
+        },
+        {
+          "text": "con",
+          "start": 128.617,
+          "end": 128.811
+        },
+        {
+          "text": "cielo",
+          "start": 128.823,
+          "end": 129.114
+        },
+        {
+          "text": "despejado;",
+          "start": 129.126,
+          "end": 129.745
+        }
+      ]
+    },
+    {
+      "start": 129.964,
+      "end": 131.893,
+      "text": "se evalúa en una webcam andina,",
+      "words": [
+        {
+          "text": "se",
+          "start": 130.024,
+          "end": 130.157
+        },
+        {
+          "text": "evalúa",
+          "start": 130.169,
+          "end": 130.558
+        },
+        {
+          "text": "en",
+          "start": 130.57,
+          "end": 130.655
+        },
+        {
+          "text": "una",
+          "start": 130.667,
+          "end": 130.837
+        },
+        {
+          "text": "webcam",
+          "start": 130.849,
+          "end": 131.273
+        },
+        {
+          "text": "andina,",
+          "start": 131.286,
+          "end": 131.734
+        }
+      ]
+    },
+    {
+      "start": 131.893,
+      "end": 133.591,
+      "text": "con nubes y otra luz.",
+      "words": [
+        {
+          "text": "con",
+          "start": 131.953,
+          "end": 132.135
+        },
+        {
+          "text": "nubes",
+          "start": 132.147,
+          "end": 132.535
+        },
+        {
+          "text": "y",
+          "start": 132.547,
+          "end": 132.644
+        },
+        {
+          "text": "otra",
+          "start": 132.656,
+          "end": 132.887
+        },
+        {
+          "text": "luz.",
+          "start": 132.899,
+          "end": 133.311
+        }
+      ]
+    },
+    {
+      "start": 134.088,
+      "end": 135.581,
+      "text": "Y mira fotos sueltas,",
+      "words": [
+        {
+          "text": "Y",
+          "start": 134.148,
+          "end": 134.282
+        },
+        {
+          "text": "mira",
+          "start": 134.294,
+          "end": 134.585
+        },
+        {
+          "text": "fotos",
+          "start": 134.597,
+          "end": 134.913
+        },
+        {
+          "text": "sueltas,",
+          "start": 134.925,
+          "end": 135.422
+        }
+      ]
+    },
+    {
+      "start": 135.581,
+      "end": 138.14,
+      "text": "no movimiento: confunde una nube de nieve",
+      "words": [
+        {
+          "text": "no",
+          "start": 135.641,
+          "end": 135.81
+        },
+        {
+          "text": "movimiento:",
+          "start": 135.823,
+          "end": 136.441
+        },
+        {
+          "text": "confunde",
+          "start": 136.696,
+          "end": 137.206
+        },
+        {
+          "text": "una",
+          "start": 137.218,
+          "end": 137.412
+        },
+        {
+          "text": "nube",
+          "start": 137.424,
+          "end": 137.715
+        },
+        {
+          "text": "de",
+          "start": 137.727,
+          "end": 137.836
+        },
+        {
+          "text": "nieve",
+          "start": 137.849,
+          "end": 138.188
+        }
+      ]
+    },
+    {
+      "start": 138.14,
+      "end": 139.087,
+      "text": "con niebla.",
+      "words": [
+        {
+          "text": "con",
+          "start": 138.2,
+          "end": 138.37
+        },
+        {
+          "text": "niebla.",
+          "start": 138.382,
+          "end": 138.807
+        }
+      ]
+    },
+    {
+      "start": 139.584,
+      "end": 141.173,
+      "text": "Por eso falla el video cero cero",
+      "words": [
+        {
+          "text": "Por",
+          "start": 139.644,
+          "end": 139.802
+        },
+        {
+          "text": "eso",
+          "start": 139.814,
+          "end": 140.02
+        },
+        {
+          "text": "falla",
+          "start": 140.032,
+          "end": 140.287
+        },
+        {
+          "text": "el",
+          "start": 140.299,
+          "end": 140.372
+        },
+        {
+          "text": "video",
+          "start": 140.384,
+          "end": 140.699
+        },
+        {
+          "text": "cero",
+          "start": 140.711,
+          "end": 140.966
+        },
+        {
+          "text": "cero",
+          "start": 140.978,
+          "end": 141.221
+        }
+      ]
+    },
+    {
+      "start": 141.173,
+      "end": 143.381,
+      "text": "dos, la avalancha más evidente,",
+      "words": [
+        {
+          "text": "dos,",
+          "start": 141.233,
+          "end": 141.548
+        },
+        {
+          "text": "la",
+          "start": 141.791,
+          "end": 141.912
+        },
+        {
+          "text": "avalancha",
+          "start": 141.925,
+          "end": 142.41
+        },
+        {
+          "text": "más",
+          "start": 142.422,
+          "end": 142.652
+        },
+        {
+          "text": "evidente,",
+          "start": 142.665,
+          "end": 143.174
+        }
+      ]
+    },
+    {
+      "start": 143.381,
+      "end": 145.892,
+      "text": "y tampoco detecta el cero cero seis.",
+      "words": [
+        {
+          "text": "y",
+          "start": 143.441,
+          "end": 143.526
+        },
+        {
+          "text": "tampoco",
+          "start": 143.538,
+          "end": 143.999
+        },
+        {
+          "text": "detecta",
+          "start": 144.011,
+          "end": 144.436
+        },
+        {
+          "text": "el",
+          "start": 144.448,
+          "end": 144.545
+        },
+        {
+          "text": "cero",
+          "start": 144.557,
+          "end": 144.836
+        },
+        {
+          "text": "cero",
+          "start": 144.848,
+          "end": 145.127
+        },
+        {
+          "text": "seis.",
+          "start": 145.139,
+          "end": 145.612
+        }
+      ]
+    },
+    {
+      "start": 148.339,
+      "end": 150.389,
+      "text": "El siguiente paso no es ajustar más",
+      "words": [
+        {
+          "text": "El",
+          "start": 148.399,
+          "end": 148.568
+        },
+        {
+          "text": "siguiente",
+          "start": 148.581,
+          "end": 149.042
+        },
+        {
+          "text": "paso",
+          "start": 149.054,
+          "end": 149.369
+        },
+        {
+          "text": "no",
+          "start": 149.381,
+          "end": 149.575
+        },
+        {
+          "text": "es",
+          "start": 149.587,
+          "end": 149.721
+        },
+        {
+          "text": "ajustar",
+          "start": 149.733,
+          "end": 150.182
+        },
+        {
+          "text": "más",
+          "start": 150.194,
+          "end": 150.437
+        }
+      ]
+    },
+    {
+      "start": 150.389,
+      "end": 152.876,
+      "text": "umbrales: es conseguir más datos del lugar",
+      "words": [
+        {
+          "text": "umbrales:",
+          "start": 150.449,
+          "end": 150.982
+        },
+        {
+          "text": "es",
+          "start": 151.237,
+          "end": 151.395
+        },
+        {
+          "text": "conseguir",
+          "start": 151.407,
+          "end": 151.904
+        },
+        {
+          "text": "más",
+          "start": 151.917,
+          "end": 152.171
+        },
+        {
+          "text": "datos",
+          "start": 152.183,
+          "end": 152.499
+        },
+        {
+          "text": "del",
+          "start": 152.511,
+          "end": 152.608
+        },
+        {
+          "text": "lugar",
+          "start": 152.62,
+          "end": 152.923
+        }
+      ]
+    },
+    {
+      "start": 152.876,
+      "end": 153.725,
+      "text": "correcto.",
+      "words": [
+        {
+          "text": "correcto.",
+          "start": 152.936,
+          "end": 153.445
+        }
+      ]
+    },
+    {
+      "start": 154.221,
+      "end": 156.453,
+      "text": "Veinte a treinta eventos con el INAIGEM,",
+      "words": [
+        {
+          "text": "Veinte",
+          "start": 154.281,
+          "end": 154.62
+        },
+        {
+          "text": "a",
+          "start": 154.632,
+          "end": 154.669
+        },
+        {
+          "text": "treinta",
+          "start": 154.681,
+          "end": 155.009
+        },
+        {
+          "text": "eventos",
+          "start": 155.021,
+          "end": 155.433
+        },
+        {
+          "text": "con",
+          "start": 155.445,
+          "end": 155.615
+        },
+        {
+          "text": "el",
+          "start": 155.627,
+          "end": 155.736
+        },
+        {
+          "text": "INAIGEM,",
+          "start": 155.749,
+          "end": 156.222
+        }
+      ]
+    },
+    {
+      "start": 156.453,
+      "end": 159.959,
+      "text": "negativos difíciles, y entrenar la cabeza temporal.",
+      "words": [
+        {
+          "text": "negativos",
+          "start": 156.513,
+          "end": 157.071
+        },
+        {
+          "text": "difíciles,",
+          "start": 157.083,
+          "end": 157.75
+        },
+        {
+          "text": "y",
+          "start": 157.981,
+          "end": 158.066
+        },
+        {
+          "text": "entrenar",
+          "start": 158.078,
+          "end": 158.563
+        },
+        {
+          "text": "la",
+          "start": 158.575,
+          "end": 158.684
+        },
+        {
+          "text": "cabeza",
+          "start": 158.696,
+          "end": 159.109
+        },
+        {
+          "text": "temporal.",
+          "start": 159.121,
+          "end": 159.679
+        }
+      ]
+    },
+    {
+      "start": 160.456,
+      "end": 162.203,
+      "text": "Hoy hay un prototipo que funciona de",
+      "words": [
+        {
+          "text": "Hoy",
+          "start": 160.516,
+          "end": 160.734
+        },
+        {
+          "text": "hay",
+          "start": 160.747,
+          "end": 160.856
+        },
+        {
+          "text": "un",
+          "start": 160.868,
+          "end": 160.965
+        },
+        {
+          "text": "prototipo",
+          "start": 160.977,
+          "end": 161.547
+        },
+        {
+          "text": "que",
+          "start": 161.559,
+          "end": 161.669
+        },
+        {
+          "text": "funciona",
+          "start": 161.681,
+          "end": 162.117
+        },
+        {
+          "text": "de",
+          "start": 162.13,
+          "end": 162.251
+        }
+      ]
+    },
+    {
+      "start": 162.203,
+      "end": 163.271,
+      "text": "principio a fin,",
+      "words": [
+        {
+          "text": "principio",
+          "start": 162.263,
+          "end": 162.748
+        },
+        {
+          "text": "a",
+          "start": 162.76,
+          "end": 162.797
+        },
+        {
+          "text": "fin,",
+          "start": 162.809,
+          "end": 163.1
+        }
+      ]
+    },
+    {
+      "start": 163.271,
+      "end": 165.321,
+      "text": "con una mejora medida y honesta.",
+      "words": [
+        {
+          "text": "con",
+          "start": 163.331,
+          "end": 163.5
+        },
+        {
+          "text": "una",
+          "start": 163.513,
+          "end": 163.67
+        },
+        {
+          "text": "mejora",
+          "start": 163.682,
+          "end": 164.034
+        },
+        {
+          "text": "medida",
+          "start": 164.046,
+          "end": 164.434
+        },
+        {
+          "text": "y",
+          "start": 164.447,
+          "end": 164.544
+        },
+        {
+          "text": "honesta.",
+          "start": 164.556,
+          "end": 165.041
+        }
+      ]
+    },
+    {
+      "start": 165.818,
+      "end": 167.699,
+      "text": "Todavía no es un vigilante.",
+      "words": [
+        {
+          "text": "Todavía",
+          "start": 165.878,
+          "end": 166.327
+        },
+        {
+          "text": "no",
+          "start": 166.339,
+          "end": 166.521
+        },
+        {
+          "text": "es",
+          "start": 166.533,
+          "end": 166.667
+        },
+        {
+          "text": "un",
+          "start": 166.679,
+          "end": 166.764
+        },
+        {
+          "text": "vigilante.",
+          "start": 166.776,
+          "end": 167.419
+        }
+      ]
+    },
+    {
+      "start": 168.196,
+      "end": 169.652,
+      "text": "Pero ya sabe mirar.",
+      "words": [
+        {
+          "text": "Pero",
+          "start": 168.256,
+          "end": 168.474
+        },
+        {
+          "text": "ya",
+          "start": 168.486,
+          "end": 168.644
+        },
+        {
+          "text": "sabe",
+          "start": 168.656,
+          "end": 168.923
+        },
+        {
+          "text": "mirar.",
+          "start": 168.935,
+          "end": 169.372
+        }
+      ]
+    }
+  ]
+}
